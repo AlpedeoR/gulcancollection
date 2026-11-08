@@ -214,3 +214,28 @@ Masaüstündeki çanta fotoğrafları ve bilgi notları baz alınarak gerçek ü
 * Müşteri renk seçeneklerinden bir renge (örneğin "Füme / Gri" veya "Ekru / Çikolata") tıkladığında çanta fotoğrafı anında o renge ait fotoğrafa dönüşmektedir.
 * Ana sayfadaki "Hikayemiz" alanına tüm koleksiyonun bir arada yer aldığı stüdyo fotoğrafı (`images/canta-koleksiyon-grup.jpg`) yerleştirildi.
 
+---
+
+## ⏳ 8. Cüzdanlar ve Diğer Tasarımlar İçin "Yakında Beğeninize Sunulacaktır" Güncellemesi
+
+* **Neden Yapıldı?**  
+  Müşteriler fotoğrafları henüz çekilmemiş temsili ("filler") ürünleri gördüklerinde ürün fotoğraflarının açılmadığını düşünüyor ve her seferinde ürünlerin üretim aşamasında olduğunu açıklamak gerekiyordu. Bu kafa karışıklığını tamamen ortadan kaldırmak, müşterilere profesyonel bir butik deneyimi sunmak ve özel sipariş vermek isteyenleri doğrudan WhatsApp'a yönlendirmek amacıyla bu güncelleme yapıldı.
+
+* **Nasıl Yapıldı?**
+  1. **`products.js` Güncellemesi:**
+     - Fotoğrafı olmayan temsili 3 cüzdan ve 3 dekorasyon ürünü veritabanından kaldırıldı.
+     - Yalnızca gerçek fotoğraflı, hazır ve satıştaki 6 çanta modeli veritabanında bırakıldı.
+  2. **`index.html` Kategori Rozetleri:**
+     - "👛 Cüzdanlar" ve "✨ Diğer Tasarımlar" filtre butonlarının yanına şık bir `<span class="filter-badge">Yakında</span>` rozeti eklendi. Müşteri daha tıklamadan bu kategorilerin hazırlık aşamasında olduğunu görür.
+  3. **`main.js` "Yakında Beğeninize Sunulacaktır" Bileşeni (`renderCategoryComingSoon`):**
+     - Müşteri "Cüzdanlar" veya "Diğer Tasarımlar" butonuna tıkladığında boş bir ekran yerine atölye ruhunu yansıtan özel bir bilgilendirme kartı açılır.
+     - Kart üzerinde:
+       - Animasyonlu *"Atölyede Hazırlanıyor"* rozeti (yanıp sönen pulse efekti),
+       - *"Yakında Beğeninize Sunulacaktır"* başlığı ve kategoriye özel açıklama,
+       - Beklemek istemeyen müşteriler için *"WhatsApp'tan Özel Sipariş Danışın"* butonu (önceden hazır mesajla açılır),
+       - *"👜 Çanta Koleksiyonunu İncele"* butonu (tek tıkla mevcut çantaları listeler).
+  4. **Eski Link / Detay Sayfası Koruması (`showProductNotFound`):**
+     - Eğer bir müşteri eski bir bağlantıdan veya geçmişten doğrudan cüzdan detay linkine girerse, "Ürün Üretim Aşamasında veya Güncelleniyor" mesajı ve WhatsApp'tan danışma butonu gösterilir.
+  5. **`style.css` Tasarım ve Mobil Uyumluluk:**
+     - `.category-coming-soon`, `.pulse-dot`, `.filter-badge` ve responsive stiller eklendi.
+     - CSS ve JS dosyalarına `?v=3.4` önbellek yenileme sürümü verildi.

@@ -318,11 +318,182 @@ nav a:hover::after {
     box-shadow: 0 4px 12px rgba(200, 121, 101, 0.25);
 }
 
+/* Filtre Butonu Rozeti (Yakında) */
+.filter-badge {
+    background-color: rgba(200, 121, 101, 0.12);
+    color: var(--primary-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 4px;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+}
+
+.filter-btn:hover .filter-badge {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.filter-btn.active .filter-badge {
+    background-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
 /* Ürün Grid Düzeni */
 .grid-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 32px;
+}
+
+
+/* --- Kategori "Yakında Beğeninize Sunulacaktır" Kartı --- */
+.category-coming-soon {
+    grid-column: 1 / -1;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 56px 36px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    max-width: 740px;
+    margin: 10px auto;
+    width: 100%;
+    animation: fadeInComingSoon 0.4s ease;
+}
+
+@keyframes fadeInComingSoon {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.coming-soon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200, 121, 101, 0.12);
+    color: var(--primary-color);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(200, 121, 101, 0.7);
+    animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 121, 101, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(200, 121, 101, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 121, 101, 0); }
+}
+
+.coming-soon-icon {
+    font-size: 3.2rem;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.coming-soon-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.coming-soon-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.coming-soon-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 600px;
+    margin: 0 auto 22px auto;
+}
+
+.coming-soon-note {
+    background-color: var(--bg-color);
+    border-left: 3.5px solid var(--primary-color);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 20px;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.94rem;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.coming-soon-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-coming-soon-wa {
+    background-color: #25D366;
+    color: #ffffff !important;
+    padding: 13px 26px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+}
+
+.btn-coming-soon-wa:hover {
+    background-color: #1EBE5D;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    color: #ffffff !important;
+}
+
+.btn-coming-soon-secondary {
+    background-color: transparent;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-color);
+    padding: 13px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: var(--font-body);
+}
+
+.btn-coming-soon-secondary:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: var(--bg-color);
 }
 
 /* Ürün Kartı */
@@ -1382,6 +1553,26 @@ footer {
     .filter-btn {
         padding: 8px 16px;
         font-size: 0.85rem;
+    }
+
+    
+    .category-coming-soon {
+        padding: 38px 20px;
+    }
+
+    .coming-soon-title {
+        font-size: 1.55rem;
+    }
+
+    .coming-soon-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-coming-soon-wa,
+    .btn-coming-soon-secondary {
+        width: 100%;
+        justify-content: center;
     }
 
     .grid-container {

@@ -131,11 +131,7 @@ function initProductListing() {
             : PRODUCTS_DATA.filter(item => item.category === category);
 
         if (filtered.length === 0) {
-            productGrid.innerHTML = `
-                <div class="empty-state">
-                    <p>Bu kategoride henüz ürün bulunmuyor.</p>
-                </div>
-            `;
+            productGrid.innerHTML = renderCategoryComingSoon(category);
             return;
         }
 
@@ -508,17 +504,88 @@ function renderRelatedProducts(currentProduct) {
     `).join("");
 }
 
+
 /**
- * Ürün Bulunamadı Durumu
+ * Kategori Değiştirme Yardımcısı
+ */
+window.switchToCategory = function(category) {
+    const targetBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+    if (targetBtn) {
+        targetBtn.click();
+    }
+};
+
+/**
+ * Üretim Aşamasındaki / Boş Kategoriler İçin "Yakında Beğeninize Sunulacaktır" Kartı
+ */
+function renderCategoryComingSoon(category) {
+    let icon = "✨";
+    let categoryName = "Bu Kategorideki Tasarımlarımız";
+    let description = "Yeni el emeği modellerimiz şu anda atölyemizde özenle dokunup üretim aşamasındadır. Çok yakında fotoğrafları ve detaylarıyla burada beğeninize sunulacaktır.";
+    let waTopic = "yeni modeller";
+
+    if (category === "cuzdanlar") {
+        icon = "👛";
+        categoryName = "Cüzdan Koleksiyonumuz";
+        description = "Yeni el emeği cüzdan, kartlık ve portföy modellerimiz şu anda atölyemizde özenle dokunup üretim aşamasındadır. Çok yakında yeni modellerimiz ve detaylı fotoğraflarıyla burada beğeninize sunulacaktır.";
+        waTopic = "Cüzdan";
+    } else if (category === "diger") {
+        icon = "🌿";
+        categoryName = "Diğer El Emeği Tasarımlarımız";
+        description = "Bohem makrome duvar dekorları, özel bardak altlıkları ve el yapımı aksesuarlarımız şu anda atölyemizde özenle hazırlanmaktadır. Yakında yeni koleksiyon parçaları olarak burada beğeninize sunulacaktır.";
+        waTopic = "Özel tasarım ve dekorasyon";
+    }
+
+    const waMessage = encodeURIComponent(`Merhaba GKCollection! ${waTopic} modelleriniz hakkında bilgi almak ve özel sipariş vermek istiyorum.`);
+    const waUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waMessage}`;
+
+    return `
+        <div class="category-coming-soon">
+            <div class="coming-soon-badge">
+                <span class="pulse-dot"></span> Atölyede Hazırlanıyor
+            </div>
+            <div class="coming-soon-icon">${icon}</div>
+            <h3 class="coming-soon-title">Yakında Beğeninize Sunulacaktır</h3>
+            <h4 class="coming-soon-subtitle">${categoryName}</h4>
+            <p class="coming-soon-desc">${description}</p>
+            
+            <div class="coming-soon-note">
+                <strong>💡 Özel Sipariş Vermek İster misiniz?</strong>
+                <span>Müşterilerimizin yoğun ilgisiyle yeni ürünlerimizi ilmek ilmek hazırlıyoruz. Beklemek istemezseniz dilediğiniz renk, model veya ebatta kişiye özel sipariş oluşturmak için WhatsApp hattımızdan doğrudan bize ulaşabilirsiniz.</span>
+            </div>
+
+            <div class="coming-soon-actions">
+                <a href="${waUrl}" target="_blank" rel="noopener" class="btn-coming-soon-wa">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.711 1.456h.005c6.554 0 11.89-5.336 11.893-11.893 0-3.177-1.237-6.164-3.488-8.413z"/>
+                    </svg>
+                    WhatsApp'tan Özel Sipariş Danışın
+                </a>
+                <button type="button" class="btn-coming-soon-secondary" onclick="window.switchToCategory && window.switchToCategory('cantalar')">
+                    👜 Çanta Koleksiyonunu İncele
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+/**
+ * Ürün Bulunamadı / Üretim Aşamasında Durumu
  */
 function showProductNotFound(container) {
     container.innerHTML = `
         <div class="not-found-box">
-            <h2>Ürün Bulunamadı</h2>
-            <p>Aradığınız ürün mevcut değil veya kaldırılmış olabilir.</p>
-            <a href="index.html#koleksiyon" class="btn btn-primary" style="margin-top: 20px;">
-                Tüm Koleksiyonu Görüntüle
-            </a>
+            <span style="font-size: 2.6rem; display: block; margin-bottom: 12px;">⏳</span>
+            <h2>Ürün Üretim Aşamasında veya Güncelleniyor</h2>
+            <p>İncelemek istediğiniz model şu anda atölyemizde üretim ve hazırlık aşamasında olabilir ya da koleksiyondan güncellenmiş olabilir.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px;">
+                <a href="index.html#koleksiyon" class="btn btn-primary">
+                    Mevcut Koleksiyonu İncele
+                </a>
+                <a href="https://wa.me/${SITE_CONFIG.whatsappNumber}?text=Merhaba%20GKCollection!%20Üretim%20aşamasındaki%20ürünleriniz%20veya%20özel%20sipariş%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn" style="background-color: #25D366; color: white; display: inline-flex; align-items: center; gap: 6px;">
+                    WhatsApp'tan Soru Sorun
+                </a>
+            </div>
         </div>
     `;
 }
