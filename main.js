@@ -15,8 +15,21 @@ const SITE_CONFIG = {
     whatsappNumber: "905455946410",
     instagramHandle: "@gulcancollection",
     instagramUrl: "https://instagram.com/gulcancollection",
-    email: "alpkoz24@gmail.com"
+    email: "alpkoz24@gmail.com",
+    siteUrl: "https://www.bygulcan.com",
+    // Ziyaretçi sayacı: goatcounter.com'da ücretsiz hesap açıp kodu buraya yazın (ör. "gkcollection").
+    // Boş kalırsa sayaç yüklenmez. Çerez kullanmaz, çerez uyarısı gerektirmez.
+    goatcounterCode: ""
 };
+
+// Ziyaretçi sayacı (yalnızca kod girildiyse)
+if (SITE_CONFIG.goatcounterCode) {
+    const gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = `https://${SITE_CONFIG.goatcounterCode}.goatcounter.com/count`;
+    document.head.appendChild(gc);
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Mobil Menü Toggle İşlevi
@@ -213,8 +226,9 @@ function initProductDetailPage() {
         return;
     }
 
-    // Sayfa Başlığını Güncelle
+    // Sayfa Başlığını ve Google/paylaşım bilgilerini güncelle
     document.title = `${product.name} | GKCollection`;
+    applyProductSeo(product);
 
     // Breadcrumb (Sayfa Yolu) Güncelle
     if (breadcrumbCategory) {
@@ -573,6 +587,8 @@ function renderCategoryComingSoon(category) {
  * Ürün Bulunamadı / Üretim Aşamasında Durumu
  */
 function showProductNotFound(container) {
+    // Boş/eski ürün sayfaları Google'da listelenmesin
+    setMeta("name", "robots", "noindex");
     container.innerHTML = `
         <div class="not-found-box">
             <span style="font-size: 2.6rem; display: block; margin-bottom: 12px;">⏳</span>
@@ -588,4 +604,68 @@ function showProductNotFound(container) {
             </div>
         </div>
     `;
+}
+
+
+/**
+ * Ürün sayfası için açıklama, paylaşım önizlemesi ve Google ürün bilgisi (JSON-LD)
+ */
+function setMeta(attr, key, value) {
+    let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
+    if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+    }
+    tag.setAttribute("content", value);
+}
+
+function applyProductSeo(product) {
+    const pageUrl = `${SITE_CONFIG.siteUrl}/urun-detay.html?id=${product.id}`;
+    const imageUrls = (product.images || [product.image]).map(src => `${SITE_CONFIG.siteUrl}/${src}`);
+    const description = `${product.shortDesc} El emeği, sipariş üzerine üretilir. Fiyat: ${product.price}.`;
+
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", document.title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:url", pageUrl);
+    setMeta("property", "og:image", imageUrls[0]);
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+    }
+    canonical.href = pageUrl;
+
+    const price = parseInt(String(product.price).replace(/\D/g, ""), 10);
+    const productData = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        description: product.description || product.shortDesc,
+        image: imageUrls,
+        sku: product.id,
+        brand: { "@type": "Brand", name: "GKCollection" },
+        material: product.material,
+        category: product.categoryLabel,
+        url: pageUrl
+    };
+    if (price) {
+        productData.offers = {
+            "@type": "Offer",
+            price: price,
+            priceCurrency: "TRY",
+            availability: "https://schema.org/MadeToOrder",
+            itemCondition: "https://schema.org/NewCondition",
+            url: pageUrl,
+            seller: { "@type": "Organization", name: "GKCollection" }
+        };
+    }
+
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify(productData);
+    document.head.appendChild(ld);
 }
