@@ -19,7 +19,7 @@ const SITE_CONFIG = {
     siteUrl: "https://www.bygulcan.com",
     // Ziyaretçi sayacı: goatcounter.com'da ücretsiz hesap açıp kodu buraya yazın (ör. "gkcollection").
     // Boş kalırsa sayaç yüklenmez. Çerez kullanmaz, çerez uyarısı gerektirmez.
-    goatcounterCode: ""
+    goatcounterCode: "gkcollection"
 };
 
 // Ziyaretçi sayacı (yalnızca kod girildiyse)
