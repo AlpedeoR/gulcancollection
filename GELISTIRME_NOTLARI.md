@@ -22,11 +22,9 @@ Bu belge, GKCollection web sitesine yapılan tüm geliştirmeleri, mimari kararl
 * **Neden yapıldı?**  
   Her ürün için tek tek ayrı HTML dosyaları yazmak yerine, ürünleri tek bir merkezden yönetmek çok daha kolay ve profesyoneldir. Yeni bir ürün eklemek veya bir ürünün fiyatını/rengini değiştirmek istediğinizde sadece bu dosyadaki listeyi güncellemeniz yeterlidir.
 * **Nasıl yapıldı?**  
-  Ürünler 3 ana kategoride sınıflandırıldı:
-  1. `cantalar` (Bohem Omuz Çantası, Burgu Baget Çanta, Hasır & Jüt Tote Çanta)
-  2. `cuzdanlar` (Mini Makrome Kartlık, Zarf Model Portföy, Püsküllü Bohem Cüzdan)
-  3. `diger` (Makrome Duvar Dekoru, Anahtarlık Seti, Örgü Bardak Altlığı Seti)  
+  Ürünler 3 ana kategoride sınıflandırıldı: `cantalar`, `cuzdanlar`, `diger`.  
   Her ürüne ait `colors` dizisi, `dimensions` (ölçüler), `material` (malzeme) ve özel el emeği notları tanımlandı.
+  > **Güncel durum:** İlk kurulumdaki temsili ürünler (Bohem Omuz Çantası, Mini Makrome Kartlık, Duvar Dekoru vb.) kaldırıldı. Şu an veritabanında yalnızca gerçek fotoğraflı 6 çanta var (bkz. Bölüm 7). Cüzdanlar ve Diğer kategorileri "Yakında" olarak görünüyor (bkz. Bölüm 8).
 
 ---
 
@@ -75,7 +73,8 @@ Bu belge, GKCollection web sitesine yapılan tüm geliştirmeleri, mimari kararl
 * **Neden yapıldı?**  
   Web sitesinin eksik olan hikaye bölümünü tamamlamak, el yapımı markanın sıcaklığını aktarmak ve bir sonraki adımda yapacağımız iletişim bilgilerine zemin hazırlamak için.
 * **Nasıl yapıldı?**  
-  - `#hikayemiz` bölümü eklenerek atölye ruhu, doğal iplikler (pamuk & jüt) ve kişiye özel üretim süreci (3-5 iş günü) anlatıldı.
+  - `#hikayemiz` bölümü eklenerek atölye ruhu, doğal iplikler (pamuk & jüt) ve kişiye özel üretim süreci anlatıldı.
+  - Hazırlık süresi artık her ürün için ayrı tutuluyor (`products.js` içindeki `productionTime`, 2-3 iş gününden 1 haftaya kadar). Bir üründe boş bırakılırsa sayfada varsayılan olarak "3-5 iş günü" yazar.
   - `#iletisim` alanında e-posta, Instagram ve WhatsApp için hazır şablonlar oluşturuldu.
 
 ---
@@ -105,12 +104,18 @@ Yeni bir ürün eklemek veya var olan bir ürünü değiştirmek için sadece **
         { name: "Siyah", code: "#2B2B2B" }
     ],
     careInstructions: "Nemli bezle temizleyiniz.",
-    badge: "Yeni",                         // İsteğe bağlı etiket ("Çok Satan", "Yeni" vb.)
-    image: "images/yeni-canta.jpg"         // Fotoğraf eklediğinizde buraya yolunu yazabilirsiniz
+    badge: "Yeni Model",                   // İsteğe bağlı etiket ("Çok Satan", "Yeni Model" vb.)
+    image: "images/yeni-canta.jpg",        // Kartta ve detay sayfasında görünen ana fotoğraf
+    images: [                              // Detay sayfasındaki küçük resim galerisi
+        "images/yeni-canta.jpg",
+        "images/yeni-canta-2.jpg"
+    ]
 }
 ```
 
----
+* Bir renge fotoğraf bağlamak için renk satırına `image` ekleyin: `{ name: "Kiremit", code: "#C87965", image: "images/yeni-canta-kiremit.jpg" }`. Müşteri o rengi seçince ana fotoğraf değişir.
+* Fotoğrafları `images/` klasörüne koyun. Dosya adında Türkçe karakter ve boşluk kullanmayın (ör. `canta-yeni-model.jpg`).
+* `style.css`, `main.js` veya `products.js` değiştiğinde `index.html` ve `urun-detay.html` içindeki `?v=3.4` sürüm numarasını artırın (ör. `?v=3.5`). Yoksa müşterilerin tarayıcısı eski dosyayı göstermeye devam edebilir.
 
 ---
 
@@ -208,6 +213,20 @@ Masaüstündeki çanta fotoğrafları ve bilgi notları baz alınarak gerçek ü
 6. **Simli Geometrik Omuz Çantası (Füme Gri):**
    * `images/canta-simli-geometrik-gri.jpg`.
    * Taş grisi ve fümenin simli ışıltıyla buluştuğu popüler renk varyantı.
+   * Simli Füme / Gri, Simli Şampanya / Bej, Kömür Karası, Gece Mavisi ve Gül Kurusu renk seçenekleri.
+
+### 💰 Güncel Fiyatlar ve Hazırlık Süreleri (13 Aralık 2026 itibarıyla `products.js`)
+
+| Ürün | Fiyat | Hazırlık süresi |
+| :--- | :--- | :--- |
+| Simli Makrome Geometrik Omuz Çantası | 1000 ₺ | 2 - 3 iş günü |
+| Tahta Saplı Doğal Pamuk Makrome Çanta | 1190 ₺ | 1 hafta içinde kargoda |
+| Çift Renk Çizgili Puf Örgü Hobo Çanta | 1500 ₺ | 3 - 5 iş günü |
+| Ahşap Boncuk Saplı El Örgüsü Sepet Çanta | 1750 ₺ | 3 - 4 iş günü |
+| Fiyonk Detaylı Fitilli El Örgüsü Kol Çantası | 1250 ₺ | 3 - 5 iş günü |
+| Simli Geometrik Omuz Çantası (Füme Gri) | 1000 ₺ | 2 - 3 iş günü |
+
+Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `products.js` dosyasıdır.
 
 ### 🖼️ Galeri ve Dinamik Renk-Fotoğraf Eşleşmesi
 * Ürün detay sayfasında birden fazla açısı olan çantalar için küçük resim galerisi (thumbnails) eklendi.
@@ -239,3 +258,32 @@ Masaüstündeki çanta fotoğrafları ve bilgi notları baz alınarak gerçek ü
   5. **`style.css` Tasarım ve Mobil Uyumluluk:**
      - `.category-coming-soon`, `.pulse-dot`, `.filter-badge` ve responsive stiller eklendi.
      - CSS ve JS dosyalarına `?v=3.4` önbellek yenileme sürümü verildi.
+
+---
+
+## 🤖 9. Claude ile Geliştirme Altyapısı (13 Aralık 2026)
+
+* **Neden yapıldı?**  
+  Siteyi Claude ile geliştirirken her yeni oturumun projeyi tanıması ve tasarım, SEO, ürün metni gibi işlerde uzman talimatlarla çalışması için.
+
+* **Nasıl yapıldı?** ([PR #1](https://github.com/AlpedeoR/gulcancollection/pull/1))
+  1. **`CLAUDE.md`:** Claude'un her oturumda okuduğu kısa proje özeti: sitenin yapısı, Türkçe çalışma, hangi skill'in ne zaman kullanılacağı.
+  2. **`.claude/skills/` klasörü:** Claude'un ihtiyaç duyduğunda kullandığı hazır talimat paketleri (skill):
+     - **impeccable:** Tasarım eleştirisi, cilalama, mobil uyum ve erişilebilirlik kontrolü (ör. `/impeccable critique ana sayfa`).
+     - **superpowers:** Büyük işlerde önce fikir toplama, plan yazma ve adım adım uygulama; sistemli hata ayıklama; iş bitmeden doğrulama.
+     - **ponytail, ponytail-review, ponytail-audit:** En az ve en sade kodla çözüm, kod incelemesi ve tüm repo taraması.
+     - **seo-audit, schema:** Google görünürlüğü ve ürünlerin aramada fiyatıyla görünmesi için yapılandırılmış veri.
+     - **copywriting, social:** Ürün açıklamaları ve Instagram içerikleri.
+     - **find-skills:** İleride yeni skill bulmak için.
+     - Kaynak depolar, sürümler ve lisanslar: `.claude/skills/KAYNAKLAR.md`. Yalnızca talimat dosyaları alındı; otomatik çalışan eklentiler (hook) bilerek eklenmedi. Tüm dosyalar eklenmeden önce okunup kontrol edildi.
+  3. **Yayın ayarı düzeltmesi (`.github/workflows/static.yml`):**  
+     Site, repodaki tüm dosyaları yayınlıyor. Skill dosyalarının bygulcan.com'da görünmemesi için `actions/upload-pages-artifact` sürümü v3'ten v4'e yükseltildi. v4, adı nokta ile başlayan klasörleri (`.claude`, `.vscode`) yayına almaz. Bu sürümü geri düşürmeyin.
+
+---
+
+## 🔌 10. Bağlı Servisler ve Barındırma Kararı (13 Aralık 2026)
+
+* **Claude'a bağlanan servisler (connector):** Google Drive, Google Sheets, Canva ve Netlify. Örneğin ürün listesi bir tabloda tutulabilir, fotoğraflar Drive'dan alınabilir, Instagram görselleri Canva'da hazırlanabilir.
+* **Barındırma (hosting) kararı:** Site **GitHub Pages**'te kalıyor; `main` dalına her push otomatik yayınlanıyor ve `www.bygulcan.com` alan adı buraya bağlı (bkz. Bölüm 6). Vercel kurulmayacak. İleride taşınma gerekirse tercih **Netlify** olacak.
+* **Satış kanalları:** Site, Instagram (`@gulcancollection`) ve WhatsApp. İleride Trendyol, Hepsiburada ve Amazon düşünülüyor.
+
