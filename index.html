@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- CSS Dosyamızı Bağlıyoruz -->
-    <link rel="stylesheet" href="style.css?v=3.6">
+    <link rel="stylesheet" href="style.css?v=3.7">
 </head>
 <body>
 
@@ -61,6 +61,7 @@
                     <li><a href="#ana-sayfa">Ana Sayfa</a></li>
                     <li><a href="#koleksiyon">Koleksiyon</a></li>
                     <li><a href="#hikayemiz">Hikayemiz</a></li>
+                    <li><a href="#siparis">Sipariş & SSS</a></li>
                     <li><a href="#iletisim">İletişim</a></li>
                 </ul>
             </nav>
@@ -69,14 +70,19 @@
 
     <!-- 2. KARŞILAMA ALANI (Hero Section) -->
     <section id="ana-sayfa" class="hero">
-        <div class="hero-content">
-            <span class="hero-subtitle-badge">✨ %100 El Emeği & Sipariş Üzerine</span>
-            <h1>Sevgiyle Dokunan Detaylar</h1>
-            <p>Her bir ilmeğinde özen ve emek barındıran, siparişinize özel hazırlanan çanta, cüzdan ve dekoratif tasarımlar.</p>
-            <div class="hero-actions">
-                <a href="#koleksiyon" class="btn btn-primary">Koleksiyonu Keşfet</a>
-                <a href="#hikayemiz" class="btn btn-secondary">Hikayemizi Oku</a>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <span class="hero-subtitle-badge">✨ %100 El Emeği & Sipariş Üzerine</span>
+                <h1>Sevgiyle Dokunan Detaylar</h1>
+                <p>Her bir ilmeğinde özen ve emek barındıran, siparişinize özel hazırlanan çanta, cüzdan ve dekoratif tasarımlar.</p>
+                <div class="hero-actions">
+                    <a href="#koleksiyon" class="btn btn-primary">Koleksiyonu Keşfet</a>
+                    <a href="#siparis" class="btn btn-secondary">Nasıl Sipariş Verilir?</a>
+                </div>
             </div>
+            <figure class="hero-visual">
+                <img src="images/canta-koleksiyon-grup.webp" alt="GKCollection el örgüsü çantalar: siyah boncuk saplı, bej geometrik, gri omuz ve kahve çizgili model" width="676" height="1200" fetchpriority="high">
+            </figure>
         </div>
     </section>
 
@@ -138,7 +144,7 @@
                 </div>
 
                 <div class="story-visual-box">
-                    <img src="images/canta-koleksiyon-grup.jpg" alt="GK Collection El Emeği Çanta Koleksiyonu" class="story-img">
+                    <img src="images/canta-koleksiyon-grup.webp" alt="GK Collection El Emeği Çanta Koleksiyonu" class="story-img" loading="lazy" decoding="async">
                     <h3>Kişiye Özel Butik Atölye</h3>
                     <p>Fabrikasyon değil, siparişiniz onaylandıktan sonra sıfırdan sizin için örülmeye başlanır. Sevgiyle paketlenerek size ulaştırılır.</p>
                     <a href="#koleksiyon" class="btn btn-primary" style="margin-top: 15px;">
@@ -149,7 +155,56 @@
         </div>
     </section>
 
-    <!-- 5. İLETİŞİM & ÖZEL SİPARİŞ BÖLÜMÜ (Contact Section) -->
+    <!-- 5. SİPARİŞ ADIMLARI & SSS -->
+    <section id="siparis" class="order-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Kolay Sipariş</span>
+                <h2>Nasıl Sipariş Verilir?</h2>
+            </div>
+
+            <ol class="order-steps">
+                <li>
+                    <strong>Modeli ve rengi seçin</strong>
+                    <span>Ürün sayfasında beğendiğiniz rengi işaretleyin. Listede olmayan bir renk de isteyebilirsiniz.</span>
+                </li>
+                <li>
+                    <strong>WhatsApp'tan yazın</strong>
+                    <span>"Sipariş Ver" butonu, seçtiğiniz model ve renkle mesajınızı hazırlar. Siz sadece gönderirsiniz.</span>
+                </li>
+                <li>
+                    <strong>Sizin için örülür ve kargolanır</strong>
+                    <span>Sipariş onaylanınca çantanız sıfırdan örülmeye başlar. Hazırlık süresi her ürünün sayfasında yazar.</span>
+                </li>
+            </ol>
+
+            <div class="faq">
+                <h3>Sıkça Sorulan Sorular</h3>
+                <details>
+                    <summary>Ödemeyi nasıl yapıyorum?</summary>
+                    <p>Ödemeyi havale/EFT ile yapabilirsiniz. Hesap bilgileri WhatsApp'ta sipariş onayıyla birlikte paylaşılır.</p>
+                </details>
+                <details>
+                    <summary>Kargo ücreti ne kadar, ne zaman elime ulaşır?</summary>
+                    <p>Çantanız hazırlandıktan sonra kargoya verilir ve genellikle 1-3 iş gününde elinize ulaşır. Gönderim alıcı ödemelidir, kargo ücretini teslim alırken ödersiniz.</p>
+                </details>
+                <details>
+                    <summary>Farklı bir renk ya da ölçü isteyebilir miyim?</summary>
+                    <p>Evet. Her ürün sipariş üzerine yapıldığı için istediğiniz rengi ve ölçüyü WhatsApp'ta belirtmeniz yeterli.</p>
+                </details>
+                <details>
+                    <summary>İade veya değişim yapabilir miyim?</summary>
+                    <p>Kişiye özel renk veya ölçüyle üretilen ürünlerde iade yapılamaz. Kargoda hasar görmüş bir ürün olursa fotoğrafıyla yazın, birlikte çözelim.</p>
+                </details>
+                <details>
+                    <summary>Çantamın bakımını nasıl yaparım?</summary>
+                    <p>Her ürünün bakım bilgisi kendi sayfasında yazar. Örgü çantaların çoğu elde ılık suyla nazikçe yıkanıp düz zeminde kurutulur. Ahşap kulplu modeller ise nemli bezle silinir.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. İLETİŞİM & ÖZEL SİPARİŞ BÖLÜMÜ (Contact Section) -->
     <section id="iletisim" class="contact-section">
         <div class="container">
             <div class="section-header">
@@ -213,6 +268,7 @@
                         <li><a href="#ana-sayfa">Ana Sayfa</a></li>
                         <li><a href="#koleksiyon">Koleksiyon</a></li>
                         <li><a href="#hikayemiz">Hikayemiz</a></li>
+                        <li><a href="#siparis">Sipariş & SSS</a></li>
                         <li><a href="#iletisim">İletişim</a></li>
                     </ul>
                 </div>
@@ -258,7 +314,7 @@
     </a>
 
     <!-- JavaScript Dosyaları -->
-    <script src="products.js?v=3.6"></script>
-    <script src="main.js?v=3.6"></script>
+    <script src="products.js?v=3.7"></script>
+    <script src="main.js?v=3.7"></script>
 </body>
 </html>
