@@ -10,7 +10,7 @@ Bu belge, GKCollection web sitesine yapılan tüm geliştirmeleri, mimari kararl
 | :--- | :--- |
 | **`products.js`** | **Merkezi Ürün Veritabanı:** Tüm ürünlerin (Çantalar, Cüzdanlar, Diğer) isimleri, kategorileri, fiyatları, detaylı açıklamaları, renk seçenekleri, ölçüleri ve el emeği notlarının tutulduğu dosya. |
 | **`main.js`** | **İnteraktif İş Mantığı:** Kategori filtreleme, ürün kartlarına tıklanınca detay sayfasına yönlendirme, URL parametresinden ürün verisini çekip detay sayfasını oluşturma, renk seçimi ve WhatsApp sipariş şablonu oluşturma. |
-| **`index.html`** | **Ana Sayfa:** Karşılama alanı (Hero), Koleksiyon altındaki kategori butonları (Tümü, Çantalar, Cüzdanlar, Diğer), Hikayemiz bölümü ve yapılandırılmış İletişim alanı. |
+| **`index.html`** | **Ana Sayfa:** Fotoğraflı karşılama alanı (Hero), Koleksiyon altındaki kategori butonları (Tümü, Çantalar, Cüzdanlar, Diğer), Hikayemiz bölümü, Nasıl Sipariş Verilir? ve SSS bölümü, yapılandırılmış İletişim alanı. |
 | **`urun-detay.html`** | **Ürün Detay Sayfası:** Tıklanan ürünün açıldığı sayfa. Sayfa yolu (breadcrumbs), büyük ürün vitrini, özel el emeği garanti kutusu, renk seçici butonlar, sipariş butonları ve benzer ürünler önerisi. |
 | **`style.css`** | **Tasarım & Responsive Stil:** Doğal krem (`#FDFBF7`), kiremit (`#C87965`) ve toprak tonlarıyla el emeği butik ruhunu yansıtan modern CSS kodları, mobil uyumlu hamburger menü ve ürün ızgarası. |
 
@@ -105,17 +105,18 @@ Yeni bir ürün eklemek veya var olan bir ürünü değiştirmek için sadece **
     ],
     careInstructions: "Nemli bezle temizleyiniz.",
     badge: "Yeni Model",                   // İsteğe bağlı etiket ("Çok Satan", "Yeni Model" vb.)
-    image: "images/yeni-canta.jpg",        // Kartta ve detay sayfasında görünen ana fotoğraf
+    image: "images/yeni-canta.webp",       // Kartta ve detay sayfasında görünen ana fotoğraf
     images: [                              // Detay sayfasındaki küçük resim galerisi
-        "images/yeni-canta.jpg",
-        "images/yeni-canta-2.jpg"
+        "images/yeni-canta.webp",
+        "images/yeni-canta-2.webp"
     ]
 }
 ```
 
-* Bir renge fotoğraf bağlamak için renk satırına `image` ekleyin: `{ name: "Kiremit", code: "#C87965", image: "images/yeni-canta-kiremit.jpg" }`. Müşteri o rengi seçince ana fotoğraf değişir.
-* Fotoğrafları `images/` klasörüne koyun. Dosya adında Türkçe karakter ve boşluk kullanmayın (ör. `canta-yeni-model.jpg`).
-* `style.css`, `main.js` veya `products.js` değiştiğinde `index.html` ve `urun-detay.html` içindeki `?v=3.4` sürüm numarasını artırın (ör. `?v=3.5`). Yoksa müşterilerin tarayıcısı eski dosyayı göstermeye devam edebilir.
+* Bir renge fotoğraf bağlamak için renk satırına `image` ekleyin: `{ name: "Kiremit", code: "#C87965", image: "images/yeni-canta-kiremit.webp" }`. Müşteri o rengi seçince ana fotoğraf değişir.
+* Fotoğrafları `images/` klasörüne koyun. Dosya adında Türkçe karakter ve boşluk kullanmayın (ör. `canta-yeni-model.webp`).
+* Site WebP fotoğraf kullanıyor (bkz. Bölüm 12). Yeni fotoğrafı uzun kenarı en fazla 1200 px olacak şekilde küçültüp WebP'ye çevirin (ör. [squoosh.app](https://squoosh.app), kalite ~75). Orijinal JPG'yi de yanında tutabilirsiniz. Bu işi Claude'a da yaptırabilirsiniz.
+* `style.css`, `main.js` veya `products.js` değiştiğinde `index.html` ve `urun-detay.html` içindeki `?v=3.7` sürüm numarasını artırın (ör. `?v=3.8`). Yoksa müşterilerin tarayıcısı eski dosyayı göstermeye devam edebilir.
 
 ---
 
@@ -287,3 +288,37 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 * **Barındırma (hosting) kararı:** Site **GitHub Pages**'te kalıyor; `main` dalına her push otomatik yayınlanıyor ve `www.bygulcan.com` alan adı buraya bağlı (bkz. Bölüm 6). Vercel kurulmayacak. İleride taşınma gerekirse tercih **Netlify** olacak.
 * **Satış kanalları:** Site, Instagram (`@gulcancollection`) ve WhatsApp. İleride Trendyol, Hepsiburada ve Amazon düşünülüyor.
 
+---
+
+## 🔎 11. Google Görünürlüğü ve Ziyaretçi Sayacı (13 Aralık 2026)
+
+* **Neden yapıldı?**  
+  Google'da ve WhatsApp/Instagram paylaşımlarında sitenin düzgün görünmesi ve kaç kişinin siteye girdiğini görebilmek için.
+
+* **Nasıl yapıldı?** ([PR #3](https://github.com/AlpedeoR/gulcancollection/pull/3), [PR #4](https://github.com/AlpedeoR/gulcancollection/pull/4), [PR #5](https://github.com/AlpedeoR/gulcancollection/pull/5))
+  1. **Sayfa açıklamaları ve paylaşım önizlemesi:** Her sayfaya Google açıklaması (`meta description`) ve paylaşım önizlemesi (Open Graph) eklendi. Link paylaşılınca koleksiyon fotoğrafı görünür. Sekme ikonu: `favicon.svg`.
+  2. **`sitemap.xml` ve `robots.txt`:** Google'a sitedeki sayfaları gösterir.
+  3. **Ürün bilgisi (yapılandırılmış veri):** Ürün sayfası açılınca `main.js` ürünün adını, fiyatını ve fotoğrafını Google'ın anladığı biçimde (JSON-LD) sayfaya ekler. Ana sayfada işletme bilgisi (`OnlineStore`) var. Bulunamayan ürün linkleri Google'a "dizine ekleme" (noindex) olarak bildirilir.
+  4. **Google Search Console doğrulaması:** `google23dc232514066cfe.html` dosyası. **Bu dosyayı silmeyin**, silinirse doğrulama düşer.
+  5. **Ziyaretçi sayacı (GoatCounter):** `main.js` içindeki `SITE_CONFIG.goatcounterCode: "gkcollection"`. İstatistikler: gkcollection.goatcounter.com. Kodu boş bırakırsanız sayaç kapanır.
+
+---
+
+## ✨ 12. Görsel ve Mobil İyileştirmeler, Sipariş & SSS (15 Aralık 2026)
+
+* **Neden yapıldı?**  
+  Siteye ilk girenin hemen ürün görmesi, telefonda rahat gezebilmesi, sayfanın daha hızlı açılması ve "nasıl öderim, kargo ne olur" sorularına sitede cevap bulması için.
+
+* **Nasıl yapıldı?** ([PR #6](https://github.com/AlpedeoR/gulcancollection/pull/6))
+  1. **Fotoğraflı karşılama alanı:** Ana sayfanın ilk ekranına koleksiyon fotoğrafı (`images/canta-koleksiyon-grup.webp`) eklendi. Masaüstünde yazının sağında, telefonda en üstte durur. İkinci buton artık "Nasıl Sipariş Verilir?" (`#siparis`).
+  2. **Telefonda 2 sütun:** 768 px altındaki ekranlarda ürünler iki sütun dizilir. Kartlarda kategori adı ve kısa açıklama gizlenir, fotoğraf 4:5 oranında gösterilir (`style.css`, mobil bölümü).
+  3. **Benzer ürünler hatası düzeltildi:** Ürün sayfasının altındaki "Koleksiyondan Diğer Seçenekler" kartları boş simge yerine ürün fotoğrafını gösterir (`main.js`, `renderRelatedProducts`). Telefonda 2 sütunda boşluk kalmasın diye 3. kart gizlenir.
+  4. **Hız (WebP):** Tüm ürün fotoğrafları WebP'ye çevrildi, uzun kenar 1200 px'e indirildi. Toplam boyut ~1,5 MB'tan ~0,57 MB'a düştü. `products.js` artık `.webp` dosyalarını gösteriyor. Orijinal `.jpg` dosyaları duruyor, çünkü paylaşım önizlemesi `canta-koleksiyon-grup.jpg`'yi kullanıyor. Kart fotoğrafları ekrana gelince yüklenir (`loading="lazy"`).
+  5. **Nasıl Sipariş Verilir? + SSS (`#siparis`):** 3 adım (model ve renk seç → WhatsApp'tan yaz → örülür ve kargolanır) ve 5 soru. Yanıtlar onaylı bilgilerdir:
+     - **Ödeme:** Havale/EFT, hesap bilgileri WhatsApp'ta sipariş onayıyla paylaşılır.
+     - **Kargo:** Anlaşmalı kargo firması yok, gönderim **alıcı ödemeli**. "Genellikle 1-3 iş gününde ulaşır" ifadesi tahminidir, gerekirse değiştirin.
+     - **İade:** Kişiye özel üretilen üründe iade yok. Kargoda hasar olursa fotoğrafla yazılır, birlikte çözülür.
+     - SSS metinlerini değiştirmek için `index.html` içinde `<section id="siparis">` bölümündeki `<details>` bloklarını düzenleyin.
+  6. **Menü:** Üst menüye ve alt bilgiye "Sipariş & SSS" linki eklendi. Önbellek sürümü `?v=3.7`.
+
+* **Yayın notu:** `main`'e push sonrası GitHub Pages yayını bazen "No artifacts named github-pages" hatasıyla düşebiliyor (GitHub tarafındaki geçici bir sorun, 13 ve 15 Aralık'ta oldu). Çözüm: GitHub'da **Actions → Deploy static content to Pages → Run workflow** ile yayını elle yeniden başlatmak.
