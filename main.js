@@ -161,7 +161,7 @@ function initProductListing() {
 
             // Ürün görseli veya zarif SVG yer tutucu
             const visualHtml = product.image 
-                ? `<img src="${product.image}" alt="${product.name}" class="product-thumb-img">`
+                ? `<img src="${product.image}" alt="${product.name}" class="product-thumb-img" loading="lazy" decoding="async">`
                 : `
                     <div class="img-placeholder">
                         ${getCategoryIcon(product.category)}
@@ -502,9 +502,9 @@ function renderRelatedProducts(currentProduct) {
         <article class="product-card" onclick="window.location.href='urun-detay.html?id=${encodeURIComponent(item.id)}'">
             <div class="card-visual">
                 ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
-                <div class="img-placeholder mini">
-                    ${getCategoryIcon(item.category)}
-                </div>
+                ${item.image
+                    ? `<img src="${item.image}" alt="${item.name}" class="product-thumb-img" loading="lazy" decoding="async">`
+                    : `<div class="img-placeholder mini">${getCategoryIcon(item.category)}</div>`}
             </div>
             <div class="card-body">
                 <span class="card-category">${item.categoryLabel}</span>

@@ -169,8 +169,29 @@ nav a:hover::after {
     position: relative;
 }
 
+.hero-inner {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+    text-align: left;
+}
+
 .hero-content {
-    max-width: 780px;
+    max-width: 620px;
+}
+
+.hero-visual img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+    object-fit: cover;
+    object-position: 50% 72%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: block;
 }
 
 .hero-subtitle-badge {
@@ -198,13 +219,11 @@ nav a:hover::after {
     color: var(--text-muted);
     margin-bottom: 36px;
     max-width: 620px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .hero-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 16px;
     flex-wrap: wrap;
 }
@@ -1464,8 +1483,149 @@ footer {
     gap: 15px;
 }
 
+/* --- SİPARİŞ ADIMLARI & SSS --- */
+.order-section {
+    padding: 90px 0;
+}
+
+.order-steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 64px;
+}
+
+.order-steps li {
+    counter-increment: step;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-steps li::before {
+    content: counter(step);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 6px;
+}
+
+.order-steps strong {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.order-steps span {
+    color: var(--text-muted);
+}
+
+.faq {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.faq h3 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.sample-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--primary-hover);
+    background-color: rgba(200, 121, 101, 0.08);
+    border: 1px dashed var(--primary-color);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 20px;
+}
+
+.faq details {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 18px 32px 18px 0;
+    list-style: none;
+    position: relative;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+.faq details[open] summary::after {
+    content: "−";
+}
+
+.faq details p {
+    color: var(--text-muted);
+    padding-bottom: 18px;
+}
+
 /* --- 9. RESPONSIVE (DUYARLI) TASARIM --- */
 @media (max-width: 992px) {
+    .hero {
+        min-height: 0;
+        padding: 48px 20px 56px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual img {
+        aspect-ratio: 1 / 1;
+        max-height: 420px;
+        object-position: 50% 68%;
+    }
+
+    .order-steps {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
     .product-detail-layout {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -1530,6 +1690,31 @@ footer {
         display: none;
     }
 
+    .hero {
+        padding: 20px 16px 48px;
+    }
+
+    .hero-inner {
+        gap: 24px;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .hero-visual img {
+        aspect-ratio: 4 / 3;
+        max-height: 300px;
+        border-radius: var(--radius-md);
+    }
+
+    .hero-subtitle-badge {
+        font-size: 0.72rem;
+        letter-spacing: 1px;
+        padding: 6px 14px;
+        margin-bottom: 14px;
+    }
+
     .hero h1 {
         font-size: 2.3rem;
     }
@@ -1576,8 +1761,49 @@ footer {
     }
 
     .grid-container {
-        grid-template-columns: 1fr;
-        gap: 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .card-visual {
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .card-body {
+        padding: 12px;
+    }
+
+    .card-category,
+    .card-desc,
+    .colors-label {
+        display: none;
+    }
+
+    .card-title {
+        font-size: 0.98rem;
+    }
+
+    .card-colors {
+        margin-bottom: 10px;
+        padding-top: 8px;
+    }
+
+    .card-price {
+        font-size: 1.05rem;
+    }
+
+    .btn-detail {
+        font-size: 0.8rem;
+    }
+
+    .order-section {
+        padding: 60px 0;
+    }
+
+    /* Benzer ürünler: 2 sütunda boşluk kalmasın */
+    .related-products-section .product-card:nth-child(3) {
+        display: none;
     }
 
     .footer-grid {
