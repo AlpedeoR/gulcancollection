@@ -322,3 +322,20 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
   6. **Menü:** Üst menüye ve alt bilgiye "Sipariş & SSS" linki eklendi. Önbellek sürümü `?v=3.7`.
 
 * **Yayın notu:** `main`'e push sonrası GitHub Pages yayını bazen "No artifacts named github-pages" hatasıyla düşebiliyor (GitHub tarafındaki geçici bir sorun, 13 ve 15 Aralık'ta oldu). Çözüm: GitHub'da **Actions → Deploy static content to Pages → Run workflow** ile yayını elle yeniden başlatmak.
+
+---
+
+## 🔒 13. Güvenlik Sıkılaştırması (18 Aralık 2026)
+
+* **Neden yapıldı?**  
+  Sitede kimsenin araya kod sokamaması, yayın hattının (GitHub Actions) ele geçirilememesi ve sitede yalnızca gereken dosyaların yayınlanması için.
+
+* **Nasıl yapıldı?**
+  1. **Güvenlik politikası (CSP):** `index.html` ve `urun-detay.html` başında `Content-Security-Policy` etiketi var. Tarayıcı yalnızca sitenin kendi JavaScript dosyalarını çalıştırır; yazı tipleri Google Fonts'tan, sayaç verisi GoatCounter'a gider. **Yeni bir dış hizmet (ör. yeni bir sayaç, harita, video) eklenirse bu etikete de eklenmeli**, yoksa tarayıcı engeller.
+  2. **Satır içi kod kaldırıldı:** Ürün kartlarındaki `onclick` yerine `data-href`, "Çanta Koleksiyonunu İncele" butonunda `data-switch-category` kullanılıyor; tıklamaları `main.js` içindeki `setupCardClicks()` yönetir. HTML'e `onclick="..."` yazmayın, CSP engeller.
+  3. **Sayaç kodu sitede:** GoatCounter'ın `count.js` dosyası dışarıdan yüklenmiyor, `vendor/goatcounter-count.js` olarak sitenin içinde (resmi depodan v2.7.0, ISC lisansı). Böylece dış bir sunucu siteye kod veremez.
+  4. **Yalnızca site dosyaları yayınlanır:** `.github/workflows/static.yml` artık sadece site dosyalarını `_site` klasörüne kopyalayıp yayınlar. `GELISTIRME_NOTLARI.md`, `CLAUDE.md`, `.claude/` siteye çıkmaz. **Siteye yeni dosya/klasör eklenirse "Collect site files" adımına da yazılmalı.**
+  5. **Yayın eylemleri sabitlendi:** Actions adımları sürüm etiketi yerine sabit commit kimliğiyle çağrılır. `.github/dependabot.yml` güncellemeleri haftalık PR olarak önerir.
+  6. Önbellek sürümü `?v=3.8`.
+
+* **GitHub Pages sınırı:** Pages sunucu başlığı (header) ayarlatmıyor; bu yüzden CSP `<meta>` ile verildi ve "sitenin başka sitede çerçeve içinde açılmasını engelleme" (frame-ancestors) yapılamıyor. Sitede giriş/ödeme formu olmadığı için risk düşük.
