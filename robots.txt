@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /.claude/
-Disallow: /GELISTIRME_NOTLARI.md
-Disallow: /CLAUDE.md
 
 Sitemap: https://www.bygulcan.com/sitemap.xml

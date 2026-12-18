@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Güvenlik politikası (CSP): yalnızca bu sitenin kendi kodu çalışır; yazı tipleri Google Fonts'tan, sayaç GoatCounter'a gider. Yeni bir dış hizmet eklenirse buraya da eklenmeli. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://gkcollection.goatcounter.com; connect-src 'self' https://gkcollection.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <title>Ürün Detayı | GKCollection</title>
     <meta name="description" content="El emeğiyle, sipariş üzerine örülen makrome ve örgü çanta. Renk seçenekleri, ölçüler ve WhatsApp'tan sipariş.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -146,7 +148,7 @@
     </a>
 
     <!-- JavaScript Dosyaları -->
-    <script src="products.js?v=3.7"></script>
-    <script src="main.js?v=3.7"></script>
+    <script src="products.js?v=3.8"></script>
+    <script src="main.js?v=3.8"></script>
 </body>
 </html>
