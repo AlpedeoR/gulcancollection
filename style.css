@@ -1833,3 +1833,225 @@ footer {
         display: none;
     }
 }
+/* --- AKLINDAKİ ÇANTAYI ANLAT (#ozel-siparis) --- */
+.custom-order-section [hidden] {
+    display: none !important;
+}
+
+.custom-order-section {
+    padding: 90px 0;
+    background-color: var(--surface-soft);
+}
+
+.co-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 32px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 36px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.co-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.co-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.co-optional {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.co-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.co-drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    border: 2px dashed var(--primary-color);
+    border-radius: var(--radius-md);
+    background-color: #FFF8F5;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background-color 0.2s ease;
+}
+
+.co-drop:hover {
+    background-color: #FFF1EC;
+}
+
+.co-drop:focus-within {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.co-drop-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px;
+    text-align: center;
+    color: var(--primary-hover);
+}
+
+.co-drop-empty small {
+    color: var(--text-muted);
+    max-width: 30ch;
+}
+
+.co-preview {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+}
+
+.co-file-name {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.co-remove {
+    margin-top: 4px;
+    min-height: 44px;
+    background: none;
+    border: none;
+    color: var(--primary-hover);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.co-swatch-photo {
+    background: conic-gradient(#C87965, #8A9A86, #1D2D44, #D4C4A8, #C87965);
+}
+
+.co-swatch-other {
+    background: #fff;
+    border: 1.5px dashed var(--text-muted);
+}
+
+.co-input {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    background-color: #fff;
+    resize: vertical;
+}
+
+.co-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(200, 121, 101, 0.18);
+}
+
+#co-other-color {
+    margin-top: 4px;
+}
+
+.co-summary {
+    background-color: var(--surface-soft);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+}
+
+.co-message {
+    background-color: #E7F7EE;
+    border-radius: 14px 14px 14px 4px;
+    padding: 14px 16px;
+    white-space: pre-line;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.co-send {
+    justify-content: center;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+.co-photo-hint {
+    font-size: 0.95rem;
+    background-color: #FFF8F5;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+}
+
+.co-privacy {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+    .custom-order-section {
+        padding: 60px 0;
+    }
+
+    .co-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 24px;
+    }
+
+    .co-summary {
+        position: static;
+        padding: 16px;
+    }
+
+    .co-send {
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .co-card {
+        padding: 16px;
+    }
+
+    .co-summary {
+        padding: 14px;
+    }
+
+    .co-send {
+        padding: 12px 14px;
+        font-size: 1rem;
+    }
+}

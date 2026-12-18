@@ -339,3 +339,21 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
   6. Önbellek sürümü `?v=3.8`.
 
 * **GitHub Pages sınırı:** Pages sunucu başlığı (header) ayarlatmıyor; bu yüzden CSP `<meta>` ile verildi ve "sitenin başka sitede çerçeve içinde açılmasını engelleme" (frame-ancestors) yapılamıyor. Sitede giriş/ödeme formu olmadığı için risk düşük.
+
+---
+
+## 👜 14. "Aklındaki Çantayı Anlat" Bölümü (18 Aralık 2026)
+
+* **Neden yapıldı?**  
+  Koleksiyonda olmayan bir model isteyenler, gördükleri bir çantanın fotoğrafını ve istedikleri rengi kolayca iletebilsin; sipariş yine doğrudan WhatsApp'tan gelsin.
+
+* **Nasıl yapıldı?**
+  1. **Yeni bölüm (`#ozel-siparis`):** Koleksiyon ile Hikayemiz arasında. Ziyaretçi fotoğraf seçer, renk işaretler (ürünlerdeki renklerden 8'i + "Fotoğraftaki renk" + "Başka bir renk"), isterse not yazar. Sağdaki kutuda WhatsApp mesajı canlı oluşur; "WhatsApp'ta Gönder" annenin sohbetini bu mesajla açar.
+  2. **Fotoğraf hakkında:** WhatsApp bağlantısı (`wa.me`) sadece yazı taşıyabilir. Bu yüzden fotoğraf otomatik gitmez; fotoğraf seçilince "Son adım: fotoğrafı ataş simgesinden ekleyin" notu çıkar ve mesaja "fotoğrafı ardından gönderiyorum" satırı eklenir. Fotoğraf hiçbir sunucuya yüklenmez, yalnızca ziyaretçinin cihazında önizlenir.
+  3. **Dosyalar:** Kod `custom-order.js` (yeni), stiller `style.css` sonunda. Yayın listesine (`static.yml`, "Collect site files") `custom-order.js` eklendi.
+  4. **CSP:** Seçilen fotoğrafın önizlemesi için `img-src`'ye `blob:` eklendi. Dış bir adrese izin verilmedi.
+  5. **Sağlamlık:** Tarayıcının gösteremediği fotoğraflarda (ör. bilgisayarda iPhone'un HEIC dosyası) kutuda dosya adı yazar; türü boş gelen fotoğraflar uzantısından tanınır; fotoğraf olmayan dosyalar kabul edilmez. Not alanı metin olarak işlenir, kod çalıştırmaz.
+  6. **Renkleri değiştirmek için:** `index.html` içinde `id="co-colors"` altındaki düğmeler. `data-color` mesaja yazılan addır.
+  7. Önbellek sürümü `style.css?v=3.9`.
+
+* **Test:** Chrome motorunda (masaüstü, iPhone ve Android ekranları taklit edilerek) 127 otomatik kontrol geçti: yükleme ve CSP hataları, yayında eksik dosya, JPG/PNG/WebP/büyük/HEIC/türsüz/fotoğraf olmayan dosyalar, 10 rengin hepsi, özel karakterli ve çok uzun notlar, kod denemesi, klavye ve ekran okuyucu, 320–414 px telefonlarda taşma ve dokunma alanları, sitenin mevcut ürün, filtre ve ürün sayfası akışları. Gerçek Safari'de yayından sonra elle denenmeli.

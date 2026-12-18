@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Güvenlik politikası (CSP): yalnızca bu sitenin kendi kodu çalışır; yazı tipleri Google Fonts'tan, sayaç GoatCounter'a gider. Yeni bir dış hizmet eklenirse buraya da eklenmeli. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://gkcollection.goatcounter.com; connect-src 'self' https://gkcollection.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: https://gkcollection.goatcounter.com; connect-src 'self' https://gkcollection.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <title>GKCollection | Sevgiyle Dokunan El Emeği Tasarımlar</title>
     <meta name="description" content="Sipariş üzerine, tamamen el emeğiyle örülen makrome ve örgü çantalar. Dilediğiniz renkte üretilir, WhatsApp'tan kolayca sipariş verebilirsiniz.">
     <link rel="canonical" href="https://www.bygulcan.com/">
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- CSS Dosyamızı Bağlıyoruz -->
-    <link rel="stylesheet" href="style.css?v=3.7">
+    <link rel="stylesheet" href="style.css?v=3.9">
 </head>
 <body>
 
@@ -116,6 +116,66 @@
             <!-- Dinamik Ürün Listesi (JavaScript ile doldurulur) -->
             <div id="product-grid" class="grid-container">
                 <!-- Ürün kartları main.js tarafından buraya yerleştirilir -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3B. AKLINDAKİ ÇANTAYI ANLAT (Kişiye Özel Sipariş) -->
+    <section id="ozel-siparis" class="custom-order-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Kişiye Özel</span>
+                <h2>Aklındaki Çantayı Anlat</h2>
+                <p>Beğendiğiniz bir modelin fotoğrafını seçin, rengini işaretleyin. Mesajınız WhatsApp'ta hazır olarak açılır, fotoğrafı ekleyip doğrudan bana gönderirsiniz.</p>
+            </div>
+
+            <div class="co-card">
+                <div class="co-form">
+                    <div class="co-field">
+                        <span class="co-label">1. Modelin fotoğrafı</span>
+                        <label class="co-drop" for="co-photo" id="co-drop">
+                            <input type="file" id="co-photo" accept="image/*" class="co-file">
+                            <span class="co-drop-empty" id="co-drop-empty">
+                                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                                <strong>Fotoğraf seçin</strong>
+                                <small>Instagram'da, Pinterest'te ya da bir vitrinde gördüğünüz bir çanta olabilir.</small>
+                            </span>
+                            <img id="co-preview" class="co-preview" alt="Seçtiğiniz modelin fotoğrafı" hidden>
+                            <span class="co-file-name" id="co-file-name" hidden></span>
+                        </label>
+                        <button type="button" class="co-remove" id="co-remove" hidden>Fotoğrafı kaldır</button>
+                    </div>
+
+                    <div class="co-field">
+                        <span class="co-label" id="co-color-label">2. Renk</span>
+                        <div class="color-swatches" role="radiogroup" aria-labelledby="co-color-label" id="co-colors">
+                            <button type="button" class="color-swatch-btn active" role="radio" aria-checked="true" data-color="Doğal Ekru"><span class="swatch-circle" style="background-color:#F5F2EB"></span>Doğal Ekru</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Kiremit Tonu"><span class="swatch-circle" style="background-color:#C87965"></span>Kiremit Tonu</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Gül Kurusu"><span class="swatch-circle" style="background-color:#B5838D"></span>Gül Kurusu</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Adaçayı Yeşili"><span class="swatch-circle" style="background-color:#8A9A86"></span>Adaçayı Yeşili</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Toprak / Karamel"><span class="swatch-circle" style="background-color:#9C6644"></span>Toprak / Karamel</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Bordo / Vişne"><span class="swatch-circle" style="background-color:#6B2D35"></span>Bordo / Vişne</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Gece Mavisi"><span class="swatch-circle" style="background-color:#1D2D44"></span>Gece Mavisi</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Mat Siyah"><span class="swatch-circle" style="background-color:#2B2B2B"></span>Mat Siyah</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="Fotoğraftaki renk"><span class="swatch-circle co-swatch-photo"></span>Fotoğraftaki renk</button>
+                            <button type="button" class="color-swatch-btn" role="radio" aria-checked="false" data-color="other"><span class="swatch-circle co-swatch-other"></span>Başka bir renk</button>
+                        </div>
+                        <input type="text" id="co-other-color" class="co-input" placeholder="Hangi renk? Örneğin hardal sarısı" aria-label="İstediğiniz renk" hidden>
+                    </div>
+
+                    <div class="co-field">
+                        <label class="co-label" for="co-note">3. Eklemek istedikleriniz <span class="co-optional">(isteğe bağlı)</span></label>
+                        <textarea id="co-note" class="co-input" rows="3" placeholder="Ölçü, kulp tipi, ne için kullanacağınız..."></textarea>
+                    </div>
+                </div>
+
+                <div class="co-summary">
+                    <span class="co-label">WhatsApp mesajınız</span>
+                    <p class="co-message" id="co-message" aria-live="polite"></p>
+                    <a href="#" id="co-send" class="btn-whatsapp-direct co-send" target="_blank" rel="noopener">WhatsApp'ta Gönder</a>
+                    <p class="co-photo-hint" id="co-photo-hint" hidden><strong>Son adım:</strong> WhatsApp açılınca seçtiğiniz fotoğrafı ataş simgesinden ekleyip gönderin.</p>
+                    <small class="co-privacy">Fotoğrafınız bu siteye yüklenmez, yalnızca sizin telefonunuzda kalır ve WhatsApp'ta siz gönderirsiniz.</small>
+                </div>
             </div>
         </div>
     </section>
@@ -318,5 +378,6 @@
     <!-- JavaScript Dosyaları -->
     <script src="products.js?v=3.8"></script>
     <script src="main.js?v=3.8"></script>
+    <script src="custom-order.js?v=1"></script>
 </body>
 </html>
