@@ -42,7 +42,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html urun-detay.html main.js products.js style.css favicon.svg \
+          cp -r index.html urun-detay.html main.js products.js custom-order.js style.css favicon.svg \
                 robots.txt sitemap.xml CNAME google23dc232514066cfe.html images vendor _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
