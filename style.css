@@ -779,6 +779,13 @@ nav a:hover::after {
     box-shadow: var(--shadow-sm);
 }
 
+.story-img.story-portrait {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+    object-position: center 30%;
+}
+
 .story-visual-box h3 {
     font-size: 1.5rem;
     margin-bottom: 10px;
