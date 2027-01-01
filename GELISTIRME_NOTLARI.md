@@ -317,7 +317,7 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
   5. **Nasıl Sipariş Verilir? + SSS (`#siparis`):** 3 adım (model ve renk seç → WhatsApp'tan yaz → örülür ve kargolanır) ve 5 soru. Yanıtlar onaylı bilgilerdir:
      - **Ödeme:** Havale/EFT, hesap bilgileri WhatsApp'ta sipariş onayıyla paylaşılır.
      - **Kargo:** Anlaşmalı kargo firması yok, gönderim **alıcı ödemeli**. 1 Ocak 2027'den beri 2000 ₺ ve üzeri alışverişte kargo bedava. "Genellikle 1-3 iş gününde ulaşır" ifadesi tahminidir, gerekirse değiştirin.
-     - **İade:** Kişiye özel üretilen üründe iade yok. Kargoda hasar olursa fotoğrafla yazılır, birlikte çözülür.
+     - **İade (1 Ocak 2027'de yenilendi):** Sitedeki modeller listedeki renklerle alınırsa 14 gün içinde iade edilebilir. Müşterinin ölçüsü, listede olmayan renk veya özel tasarımda iade ve değişim yok. Hasarlı veya kusurlu üründe her koşulda değişim ya da iade. Google ürün verisi de (`main.js`, `hasMerchantReturnPolicy`) 14 gün der; biri değişirse diğeri de değişmeli.
      - SSS metinlerini değiştirmek için `index.html` içinde `<section id="siparis">` bölümündeki `<details>` bloklarını düzenleyin.
   6. **Menü:** Üst menüye ve alt bilgiye "Sipariş & SSS" linki eklendi. Önbellek sürümü `?v=3.7`.
 
@@ -369,11 +369,11 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 
 * Search Console, ürün sayfalarındaki stok değerini (`availability: MadeToOrder`) geçersiz saydı; Google bu değeri tanımıyor. `main.js` içinde `InStock` yapıldı: ürünler her an sipariş edilebiliyor, "sipariş üzerine" bilgisi sayfada ve açıklamada duruyor.
 * `review` ve `aggregateRating` uyarıları isteğe bağlı alanlardır. Sitede gerçek müşteri yorumu yayınlanmadan eklenmemeli; uydurma puan Google kurallarına aykırıdır.
-* İade bilgisi (`hasMerchantReturnPolicy`) eklendi: Türkiye için "iade yok". SSS'deki iade yanıtı değişirse `main.js` içindeki bu alan da değişmeli.
+* İade bilgisi (`hasMerchantReturnPolicy`) eklendi; aynı gün 14 gün iade olarak güncellendi. SSS'deki iade yanıtı değişirse `main.js` içindeki bu alan da değişmeli.
 * Önbellek sürümü `main.js?v=3.10`.
 
 ### 2000 ₺ ve üzeri kargo bedava (1 Ocak 2027)
 
 * Sınır ve kargo ücreti `main.js` başındaki `SITE_CONFIG` içinde (`freeShippingFrom`, `shippingFee`); ürün sayfası ve Google ürün verisi oradan okur. `index.html`'de koleksiyon başlığının altı ve SSS'deki kargo yanıtı elle yazılıdır, birlikte değişmeli. Stil: `.shipping-note`.
 * Google ürün verisine kargo (`shippingDetails`) eklendi: Türkiye, en fazla 300 ₺ (kullanıcının tahmini), hazırlık süresi ürünün `productionTime` metnindeki "3 - 5 iş günü" kalıbından, kargo 1-3 gün. Bu kalıp yoksa kargo verisi eklenmez.
-* Önbellek sürümü `style.css?v=3.11`, `main.js?v=3.12`.
+* Önbellek sürümü `style.css?v=3.11`, `main.js?v=3.13`.
