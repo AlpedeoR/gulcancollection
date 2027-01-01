@@ -374,6 +374,6 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 
 ### 2000 ₺ ve üzeri kargo bedava (1 Ocak 2027)
 
-* Üç yerde yazar: koleksiyon başlığının altı ve SSS'deki kargo yanıtı (`index.html`), ürün sayfasında fiyatın altı (`main.js`). Sınır değişirse üçü birlikte değişmeli. Stil: `.shipping-note`.
-* Google ürün verisine kargo (`shippingDetails`) henüz eklenmedi: Google tutar istiyor, tek çantanın kargo ücreti belli değil. 0 yazılırsa "ücretsiz kargo" görünür.
-* Önbellek sürümü `style.css?v=3.11`, `main.js?v=3.11`.
+* Sınır ve kargo ücreti `main.js` başındaki `SITE_CONFIG` içinde (`freeShippingFrom`, `shippingFee`); ürün sayfası ve Google ürün verisi oradan okur. `index.html`'de koleksiyon başlığının altı ve SSS'deki kargo yanıtı elle yazılıdır, birlikte değişmeli. Stil: `.shipping-note`.
+* Google ürün verisine kargo (`shippingDetails`) eklendi: Türkiye, en fazla 300 ₺ (kullanıcının tahmini), hazırlık süresi ürünün `productionTime` metnindeki "3 - 5 iş günü" kalıbından, kargo 1-3 gün. Bu kalıp yoksa kargo verisi eklenmez.
+* Önbellek sürümü `style.css?v=3.11`, `main.js?v=3.12`.
