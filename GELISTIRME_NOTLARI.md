@@ -317,7 +317,7 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
   5. **Nasıl Sipariş Verilir? + SSS (`#siparis`):** 3 adım (model ve renk seç → WhatsApp'tan yaz → örülür ve kargolanır) ve 5 soru. Yanıtlar onaylı bilgilerdir:
      - **Ödeme:** Havale/EFT, hesap bilgileri WhatsApp'ta sipariş onayıyla paylaşılır.
      - **Kargo:** Anlaşmalı kargo firması yok, gönderim **alıcı ödemeli**. 1 Ocak 2027'den beri 2000 ₺ ve üzeri alışverişte kargo bedava. "Genellikle 1-3 iş gününde ulaşır" ifadesi tahminidir, gerekirse değiştirin.
-     - **İade:** Kişiye özel üretilen üründe iade yok. Kargoda hasar olursa fotoğrafla yazılır, birlikte çözülür.
+     - **İade (1 Ocak 2027'de yenilendi):** Sipariş üzerine üretilen üründe iade ve değişim yok; hazır stok üründe 14 gün içinde iade; hasarlı veya kusurlu üründe her koşulda değişim ya da iade. Sitedeki 6 ürünün hepsi sipariş üzerine olduğu için Google ürün verisi "iade yok" der. Hazır stok ürün eklenirse `main.js` içindeki `hasMerchantReturnPolicy` o ürün için 14 gün olmalı.
      - SSS metinlerini değiştirmek için `index.html` içinde `<section id="siparis">` bölümündeki `<details>` bloklarını düzenleyin.
   6. **Menü:** Üst menüye ve alt bilgiye "Sipariş & SSS" linki eklendi. Önbellek sürümü `?v=3.7`.
 
