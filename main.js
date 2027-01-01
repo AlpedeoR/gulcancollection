@@ -687,11 +687,13 @@ function applyProductSeo(product) {
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             url: pageUrl,
-            // SSS'deki iade yanıtıyla aynı olmalı: sipariş üzerine üretilen üründe iade yok.
+            // SSS'deki iade yanıtıyla aynı olmalı: listedeki renklerde 14 gün iade (özel ölçü, renk ve tasarım hariç).
             hasMerchantReturnPolicy: {
                 "@type": "MerchantReturnPolicy",
                 applicableCountry: "TR",
-                returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted"
+                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: 14,
+                returnMethod: "https://schema.org/ReturnByMail"
             },
             seller: { "@type": "Organization", name: "GKCollection" }
         };
