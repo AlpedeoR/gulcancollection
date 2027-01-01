@@ -991,6 +991,24 @@ nav a:hover::after {
     margin-bottom: 14px;
 }
 
+/* Kargo duyurusu (koleksiyon başlığı ve ürün sayfası) */
+.shipping-note,
+.section-header .shipping-note {
+    display: inline-block;
+    text-wrap: balance;
+    margin: 0 0 18px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.section-header .shipping-note {
+    margin: 16px 0 0;
+}
+
 .detail-price-box {
     display: flex;
     align-items: baseline;

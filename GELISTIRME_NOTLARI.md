@@ -316,7 +316,7 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
   4. **Hız (WebP):** Tüm ürün fotoğrafları WebP'ye çevrildi, uzun kenar 1200 px'e indirildi. Toplam boyut ~1,5 MB'tan ~0,57 MB'a düştü. `products.js` artık `.webp` dosyalarını gösteriyor. Orijinal `.jpg` dosyaları duruyor, çünkü paylaşım önizlemesi `canta-koleksiyon-grup.jpg`'yi kullanıyor. Kart fotoğrafları ekrana gelince yüklenir (`loading="lazy"`).
   5. **Nasıl Sipariş Verilir? + SSS (`#siparis`):** 3 adım (model ve renk seç → WhatsApp'tan yaz → örülür ve kargolanır) ve 5 soru. Yanıtlar onaylı bilgilerdir:
      - **Ödeme:** Havale/EFT, hesap bilgileri WhatsApp'ta sipariş onayıyla paylaşılır.
-     - **Kargo:** Anlaşmalı kargo firması yok, gönderim **alıcı ödemeli**. "Genellikle 1-3 iş gününde ulaşır" ifadesi tahminidir, gerekirse değiştirin.
+     - **Kargo:** Anlaşmalı kargo firması yok, gönderim **alıcı ödemeli**. 1 Ocak 2027'den beri 2000 ₺ ve üzeri alışverişte kargo bedava. "Genellikle 1-3 iş gününde ulaşır" ifadesi tahminidir, gerekirse değiştirin.
      - **İade:** Kişiye özel üretilen üründe iade yok. Kargoda hasar olursa fotoğrafla yazılır, birlikte çözülür.
      - SSS metinlerini değiştirmek için `index.html` içinde `<section id="siparis">` bölümündeki `<details>` bloklarını düzenleyin.
   6. **Menü:** Üst menüye ve alt bilgiye "Sipariş & SSS" linki eklendi. Önbellek sürümü `?v=3.7`.
@@ -371,3 +371,9 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 * `review` ve `aggregateRating` uyarıları isteğe bağlı alanlardır. Sitede gerçek müşteri yorumu yayınlanmadan eklenmemeli; uydurma puan Google kurallarına aykırıdır.
 * İade bilgisi (`hasMerchantReturnPolicy`) eklendi: Türkiye için "iade yok". SSS'deki iade yanıtı değişirse `main.js` içindeki bu alan da değişmeli.
 * Önbellek sürümü `main.js?v=3.10`.
+
+### 2000 ₺ ve üzeri kargo bedava (1 Ocak 2027)
+
+* Üç yerde yazar: koleksiyon başlığının altı ve SSS'deki kargo yanıtı (`index.html`), ürün sayfasında fiyatın altı (`main.js`). Sınır değişirse üçü birlikte değişmeli. Stil: `.shipping-note`.
+* Google ürün verisine kargo (`shippingDetails`) henüz eklenmedi: Google tutar istiyor, tek çantanın kargo ücreti belli değil. 0 yazılırsa "ücretsiz kargo" görünür.
+* Önbellek sürümü `style.css?v=3.11`, `main.js?v=3.11`.
