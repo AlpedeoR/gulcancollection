@@ -1,4 +1,3 @@
-# GitHub Actions eylemlerinin güvenlik güncellemelerini haftada bir PR olarak önerir.
 version: 2
 updates:
   - package-ecosystem: "github-actions"

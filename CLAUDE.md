@@ -5,6 +5,7 @@ El yapımı makrome/örgü çanta, cüzdan ve dekor ürünlerinin tanıtım ve s
 - Sade statik site: `index.html`, `urun-detay.html`, `main.js`, `style.css`, ürün verisi `products.js`. Framework, build adımı veya npm yok; öyle kalsın.
 - `main` dalına push edilince GitHub Pages'e yayınlanır (`.github/workflows/static.yml`).
 - Kullanıcıyla Türkçe konuş. Site metinleri Türkçe.
+- Koda yorum yazma. Bilinmesi gereken bir neden varsa `GELISTIRME_NOTLARI.md`'ye yaz.
 - Ayrıntılı geçmiş ve mimari: `GELISTIRME_NOTLARI.md`.
 
 ## Skill'ler (`.claude/skills/`)

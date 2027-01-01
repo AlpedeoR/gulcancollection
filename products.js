@@ -1,12 +1,4 @@
-/**
- * GKCollection - Ürün Veritabanı
- * 
- * Bu dosya sitedeki tüm ürünlerin bilgilerini içerir.
- * Yeni bir ürün eklemek veya mevcut ürünü düzenlemek için bu dosyadaki listeyi güncellemeniz yeterlidir.
- */
-
 const PRODUCTS_DATA = [
-    // --- 1. ÇANTALAR (GERÇEK FOTOĞRAFLI MODELLER) ---
     {
         id: "simli-makrome-geometrik-omuz-cantasi",
         name: "Simli Makrome Geometrik Omuz Çantası",

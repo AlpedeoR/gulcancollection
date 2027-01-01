@@ -1,11 +1,3 @@
-"""
-GKCollection - "Aklındaki Çantayı Anlat" ve sitenin geri kalanı için uçtan uca testler.
-Site, GitHub Pages yayınındaki "Collect site files" listesiyle aynı şekilde _site klasörüne
-kurulup oradan sunulur; böylece yayında eksik kalacak bir dosya da yakalanır.
-Kurulum (bir kez): pip install playwright pillow && python3 -m playwright install chromium
-Çalıştırma (repo klasöründen): python3 tests/test_site.py
-Sitenin kendisine dokunmaz; geçici bir klasörde çalışır. Bu klasör siteye yayınlanmaz.
-"""
 import http.server, os, re, shutil, socketserver, sys, tempfile, threading, traceback
 from urllib.parse import urlparse, parse_qs
 from PIL import Image
@@ -15,7 +7,7 @@ REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.
 WORK = tempfile.mkdtemp(prefix="gk-test-")
 SITE = os.path.join(WORK, "_site")
 FIX = os.path.join(WORK, "fixtures")
-PORT = 0  # boş bir port seçilir
+PORT = 0
 BASE = ""
 PHONE = "905455946410"
 
@@ -26,7 +18,6 @@ def check(name, cond, detail=""):
     results.append((name, bool(cond), detail))
 
 
-# ---------- 1. Yayın kopyası: workflow'daki dosya listesiyle _site kur ----------
 def build_site():
     os.makedirs(SITE)
     wf = open(os.path.join(REPO, ".github/workflows/static.yml")).read()
@@ -47,9 +38,7 @@ def fixtures():
     shutil.copy(os.path.join(img, "canta-fiyonklu-fitilli.jpg"), FIX + "/a.jpg")
     shutil.copy(os.path.join(img, "canta-cizgili-puf-ekru.webp"), FIX + "/b.webp")
     Image.open(FIX + "/a.jpg").save(FIX + "/c.png")
-    # Büyük telefon fotoğrafı (~12 MP)
     Image.new("RGB", (4000, 3000), (181, 131, 141)).save(FIX + "/buyuk.jpg", quality=95)
-    # Tarayıcının çözemeyeceği HEIC benzeri dosya
     open(FIX + "/iphone.heic", "wb").write(os.urandom(4096))
     open(FIX + "/belge.txt", "w").write("çanta değil")
     open(FIX + "/belge.pdf", "wb").write(b"%PDF-1.4 test")
@@ -80,7 +69,6 @@ def new_page(browser, device=None, **kw):
 
 
 def block_external(ctx):
-    # Fontlar ve sayaç dış ağdan gelir; testler ağdan bağımsız olsun diye kesilir.
     ctx.route(re.compile(r"^https://(fonts\.|.*goatcounter)"), lambda r: r.abort())
     ctx.route("https://wa.me/**", lambda r: r.fulfill(status=200, body="ok"))
 
@@ -99,7 +87,6 @@ def href(page):
 
 
 def run(browser):
-    # ---------- 2. Sayfa yükleme, hata, CSP, eksik dosya ----------
     for path in ["/index.html", "/urun-detay.html?id=1"]:
         ctx, page = new_page(browser)
         block_external(ctx)
@@ -114,7 +101,6 @@ def run(browser):
     block_external(ctx)
     goto(page)
 
-    # ---------- 3. Yerleşim ----------
     order = page.evaluate("[...document.querySelectorAll('main section, body > section')].map(s => s.id)")
     check("Bölüm Koleksiyon'dan sonra, Hikayemiz'den önce", "ozel-siparis" in order and order.index("koleksiyon") + 1 == order.index("ozel-siparis") == order.index("hikayemiz") - 1, order)
     check("Bölüm başlığı doğru", page.locator("#ozel-siparis h2").text_content().strip() == "Aklındaki Çantayı Anlat")
@@ -122,7 +108,6 @@ def run(browser):
     check("custom-order.js yüklendi", page.evaluate("[...document.scripts].some(s => s.src.includes('custom-order.js'))"))
     check("Yeni stiller yüklendi (kart arka planı beyaz)", page.evaluate("getComputedStyle(document.querySelector('.co-card')).backgroundColor") == "rgb(255, 255, 255)")
 
-    # ---------- 4. Başlangıç durumu ----------
     u, t = wa_text(href(page))
     check("WhatsApp bağlantısı annenin numarasına gidiyor", u.netloc == "wa.me" and u.path == "/" + PHONE, href(page))
     check("Başlangıç mesajı: renk Doğal Ekru", "Renk: Doğal Ekru" in t, t)
@@ -131,7 +116,6 @@ def run(browser):
     check("Ekrandaki mesaj ile gönderilen mesaj aynı", msg(page) == t)
     check("Gönder düğmesi yeni sekmede açılıyor", page.locator("#co-send").get_attribute("target") == "_blank")
 
-    # ---------- 5. Fotoğraf seçme ----------
     for f in ["a.jpg", "b.webp", "c.png", "buyuk.jpg"]:
         page.set_input_files("#co-photo", f"{FIX}/{f}")
         page.wait_for_timeout(400)
@@ -142,11 +126,9 @@ def run(browser):
         check(f"{f}: 'Son adım' notu görünüyor", page.locator("#co-photo-hint").is_visible())
     check("Fotoğraf önizlemesi CSP'ye takılmadı", not page.evaluate("window.__csp || []"), page.evaluate("window.__csp || []"))
 
-    # Büyük fotoğraf kutuyu taşırmıyor
     box = page.locator("#co-drop").bounding_box()
     check("Büyük fotoğraf kutuyu taşırmıyor (yükseklik ≤ 340px)", box["height"] <= 340, box)
 
-    # Kaldır
     page.click("#co-remove")
     _, t = wa_text(href(page))
     check("Kaldır: önizleme gizlendi", not page.locator("#co-preview").is_visible())
@@ -157,7 +139,6 @@ def run(browser):
     page.wait_for_timeout(300)
     check("Kaldırdıktan sonra aynı fotoğraf yeniden seçilebiliyor", page.locator("#co-preview").is_visible())
 
-    # Fotoğraf olmayan dosyalar
     page.click("#co-remove")
     for f in ["belge.txt", "belge.pdf"]:
         page.set_input_files("#co-photo", f"{FIX}/{f}")
@@ -165,13 +146,11 @@ def run(browser):
         check(f"{f}: fotoğraf olarak kabul edilmedi", not page.locator("#co-preview").is_visible() and "fotoğrafını" not in wa_text(href(page))[1])
         check(f"{f}: dosya alanı temizlendi", page.evaluate("document.getElementById('co-photo').files.length") == 0)
 
-    # Türü boş gelen fotoğraf (bazı Android seçicileri)
     page.set_input_files("#co-photo", files=[{"name": "IMG_2041.jpg", "mimeType": "", "buffer": open(f"{FIX}/a.jpg", "rb").read()}])
     page.wait_for_timeout(300)
     check("Türü boş gelen .jpg fotoğraf kabul edildi", page.locator("#co-preview").is_visible())
     page.click("#co-remove")
 
-    # Tarayıcının gösteremediği HEIC
     page.set_input_files("#co-photo", files=[{"name": "IMG_0001.HEIC", "mimeType": "image/heic", "buffer": open(f"{FIX}/iphone.heic", "rb").read()}])
     page.wait_for_timeout(500)
     check("HEIC: kırık resim gösterilmiyor", not page.locator("#co-preview").is_visible())
@@ -180,7 +159,6 @@ def run(browser):
     page.click("#co-remove")
     check("HEIC kaldırılınca açıklama gizlendi", not page.locator("#co-file-name").is_visible())
 
-    # ---------- 6. Renkler ----------
     names = page.evaluate("[...document.querySelectorAll('#co-colors .color-swatch-btn')].map(b => b.dataset.color)")
     check("10 renk seçeneği var", len(names) == 10, names)
     for b in range(len(names)):
@@ -209,7 +187,6 @@ def run(browser):
     check("Başka renge geçince yazı kutusu gizlendi", not page.locator("#co-other-color").is_visible())
     check("Başka renge geçince mesaj güncellendi", "Renk: Gül Kurusu" in wa_text(href(page))[1])
 
-    # ---------- 7. Not alanı: özel karakterler, uzun metin, kod denemesi ----------
     tricky = "Ölçü: 30×25 cm & kulp 60 cm? #özel %50 +renk \"çift\" 'tek' 😊\nikinci satır"
     page.fill("#co-note", tricky)
     t = wa_text(href(page))[1]
@@ -225,7 +202,6 @@ def run(browser):
     check("Çok uzun not da bağlantıya giriyor", long.strip() in wa_text(href(page))[1])
     page.fill("#co-note", "")
 
-    # Gerçek tıklama: WhatsApp yeni sekmede doğru adresle açılıyor
     page.locator("[data-color='Kiremit Tonu']").click()
     page.fill("#co-note", "Deneme")
     with ctx.expect_page() as pinfo:
@@ -236,7 +212,6 @@ def run(browser):
     check("Gönder'e basınca WhatsApp doğru mesajla açılıyor", "Renk: Kiremit Tonu" in t and "Not: Deneme" in t, newp.url)
     newp.close()
 
-    # ---------- 8. Klavye ve erişilebilirlik ----------
     page.click("#co-remove") if page.locator("#co-remove").is_visible() else None
     page.focus("#co-photo")
     check("Fotoğraf alanına klavyeyle gelinebiliyor", page.evaluate("document.activeElement.id") == "co-photo")
@@ -250,7 +225,6 @@ def run(browser):
     check("Mesaj değişimi ekran okuyucuya duyuruluyor", page.locator("#co-message").get_attribute("aria-live") == "polite")
     ctx.close()
 
-    # ---------- 9. Telefonlar ----------
     devices = {
         "iPhone SE (320px)": browser_devices["iPhone SE"],
         "iPhone 13": browser_devices["iPhone 13"],
@@ -277,7 +251,6 @@ def run(browser):
         check(f"{dname}: JavaScript hatası yok", not [e for e in page._errs if "net::ERR_FAILED" not in e], page._errs)
         ctx.close()
 
-    # ---------- 10. Sitenin geri kalanı bozulmadı ----------
     ctx, page = new_page(browser, viewport={"width": 1280, "height": 900})
     block_external(ctx)
     goto(page)

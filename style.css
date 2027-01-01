@@ -1,20 +1,15 @@
-/* ==========================================================================
-   GKCollection - Modern & El Emeği Butik Stil Dosyası
-   ========================================================================== */
-
-/* --- 1. TEMEL DEĞİŞKENLER VE RENK PALETİ --- */
 :root {
-    --bg-color: #FDFBF7;          /* Doğal Krem / Keten Tonu */
-    --surface-color: #FFFFFF;     /* Kart Arka Plan Beyaz */
-    --surface-soft: #F7F3EC;      /* Yumuşak Bej Vurgu */
-    --primary-color: #C87965;     /* Sıcak Kiremit / Terracotta */
-    --primary-hover: #A85C4B;     /* Koyu Kiremit */
-    --secondary-color: #8A9A86;   /* Dingin Adaçayı Yeşili */
-    --text-color: #2F2A28;        /* Acı Kahve / Koyu Antrasit */
-    --text-muted: #736C67;        /* İkincil Açıklama Metni */
-    --border-color: #EAE3DA;      /* Yumuşak Kenarlık */
-    --badge-bg: #EAE0D5;          /* Rozet Arka Planı */
-    --badge-text: #604938;        /* Rozet Metin Rengi */
+    --bg-color: #FDFBF7;
+    --surface-color: #FFFFFF;
+    --surface-soft: #F7F3EC;
+    --primary-color: #C87965;
+    --primary-hover: #A85C4B;
+    --secondary-color: #8A9A86;
+    --text-color: #2F2A28;
+    --text-muted: #736C67;
+    --border-color: #EAE3DA;
+    --badge-bg: #EAE0D5;
+    --badge-text: #604938;
     --font-heading: 'Lora', serif;
     --font-body: 'Nunito', sans-serif;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -25,7 +20,6 @@
     --radius-lg: 20px;
 }
 
-/* --- 2. SIFIRLAMA VE TEMEL TİPOGRAFİ --- */
 * {
     margin: 0;
     padding: 0;
@@ -67,7 +61,6 @@ img {
     padding: 0 24px;
 }
 
-/* --- 3. HEADER (ÜST MENÜ) --- */
 header {
     background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
@@ -138,7 +131,6 @@ nav a:hover::after {
     width: 100%;
 }
 
-/* Mobil Hamburger Menü Butonu */
 .nav-toggle {
     display: none;
     background: none;
@@ -157,7 +149,6 @@ nav a:hover::after {
     transition: 0.3s ease;
 }
 
-/* --- 4. HERO SECTION (KARŞILAMA ALANI) --- */
 .hero {
     min-height: 68vh;
     display: flex;
@@ -228,7 +219,6 @@ nav a:hover::after {
     flex-wrap: wrap;
 }
 
-/* --- BUTONLAR --- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -267,7 +257,6 @@ nav a:hover::after {
     color: var(--primary-color);
 }
 
-/* --- 5. KOLEKSİYON BÖLÜMÜ (KATEGORİLER & ÜRÜNLER) --- */
 .featured {
     padding: 90px 0;
 }
@@ -299,7 +288,6 @@ nav a:hover::after {
     margin: 0 auto;
 }
 
-/* Kategori Filtre Butonları */
 .collection-filters {
     display: flex;
     justify-content: center;
@@ -337,7 +325,6 @@ nav a:hover::after {
     box-shadow: 0 4px 12px rgba(200, 121, 101, 0.25);
 }
 
-/* Filtre Butonu Rozeti (Yakında) */
 .filter-badge {
     background-color: rgba(200, 121, 101, 0.12);
     color: var(--primary-color);
@@ -361,15 +348,12 @@ nav a:hover::after {
     color: #ffffff;
 }
 
-/* Ürün Grid Düzeni */
 .grid-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 32px;
 }
 
-
-/* --- Kategori "Yakında Beğeninize Sunulacaktır" Kartı --- */
 .category-coming-soon {
     grid-column: 1 / -1;
     background-color: var(--surface-color);
@@ -515,7 +499,6 @@ nav a:hover::after {
     background-color: var(--bg-color);
 }
 
-/* Ürün Kartı */
 .product-card {
     background-color: var(--surface-color);
     border-radius: var(--radius-md);
@@ -533,7 +516,6 @@ nav a:hover::after {
     box-shadow: var(--shadow-md);
 }
 
-/* Kart Görsel Alanı */
 .card-visual {
     position: relative;
     width: 100%;
@@ -556,7 +538,6 @@ nav a:hover::after {
     transform: scale(1.05);
 }
 
-/* Yer Tutucu (Placeholder) Görsel Tasarımı */
 .img-placeholder {
     width: 100%;
     height: 100%;
@@ -588,7 +569,6 @@ nav a:hover::after {
     text-transform: uppercase;
 }
 
-/* Rozet (Badge) */
 .badge {
     position: absolute;
     top: 14px;
@@ -603,7 +583,6 @@ nav a:hover::after {
     letter-spacing: 0.5px;
 }
 
-/* Kart Gövdesi */
 .card-body {
     padding: 24px;
     display: flex;
@@ -635,7 +614,6 @@ nav a:hover::after {
     flex-grow: 1;
 }
 
-/* Renk Noktacıkları */
 .card-colors {
     display: flex;
     align-items: center;
@@ -671,7 +649,6 @@ nav a:hover::after {
     font-weight: 600;
 }
 
-/* Kart Alt Kısmı */
 .card-footer {
     display: flex;
     justify-content: space-between;
@@ -700,7 +677,6 @@ nav a:hover::after {
     color: var(--primary-hover);
 }
 
-/* --- 6. HİKAYEMİZ BÖLÜMÜ --- */
 .story-section {
     background-color: var(--surface-soft);
     padding: 90px 0;
@@ -796,12 +772,10 @@ nav a:hover::after {
     font-size: 0.95rem;
 }
 
-/* --- 7. ÜRÜN DETAY SAYFASI (urun-detay.html) --- */
 .product-detail-page {
     padding: 40px 0 90px;
 }
 
-/* Breadcrumb (Sayfa Yolu) */
 .breadcrumb-nav {
     margin-bottom: 30px;
     font-size: 0.9rem;
@@ -825,7 +799,6 @@ nav a:hover::after {
     font-weight: 600;
 }
 
-/* Detay Düzeni (2 Sütun) */
 .product-detail-layout {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
@@ -833,7 +806,6 @@ nav a:hover::after {
     align-items: start;
 }
 
-/* Sol Sütun: Görsel */
 .detail-visual-col {
     position: sticky;
     top: 90px;
@@ -860,7 +832,6 @@ nav a:hover::after {
     transition: opacity 0.25s ease;
 }
 
-/* Galeri Küçük Resimleri (Thumbnails) */
 .detail-thumbnails-row {
     display: flex;
     gap: 12px;
@@ -974,7 +945,6 @@ nav a:hover::after {
     margin: 0;
 }
 
-/* Sağ Sütun: Bilgiler */
 .detail-category-tag {
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -991,7 +961,6 @@ nav a:hover::after {
     margin-bottom: 14px;
 }
 
-/* Kargo duyurusu (koleksiyon başlığı ve ürün sayfası) */
 .shipping-note,
 .section-header .shipping-note {
     display: inline-block;
@@ -1030,7 +999,6 @@ nav a:hover::after {
     color: var(--text-muted);
 }
 
-/* KULLANICININ ÖZEL İSTEDİĞİ EL EMEĞİ GÜVENCE KUTUSU */
 .artisan-guarantee-box {
     background: linear-gradient(135deg, #FFF9F5 0%, #FDF1EA 100%);
     border: 1.5px solid rgba(200, 121, 101, 0.35);
@@ -1069,7 +1037,6 @@ nav a:hover::after {
     line-height: 1.4;
 }
 
-/* RENK SEÇENEKLERİ BÖLÜMÜ */
 .detail-color-selection {
     margin-bottom: 30px;
     background: #fff;
@@ -1157,7 +1124,6 @@ nav a:hover::after {
     flex-shrink: 0;
 }
 
-/* Aksiyon Butonları */
 .detail-actions {
     display: flex;
     gap: 16px;
@@ -1168,7 +1134,7 @@ nav a:hover::after {
 .btn-order {
     flex: 1;
     min-width: 240px;
-    background-color: #25D366; /* WhatsApp yeşili */
+    background-color: #25D366;
     color: #fff;
     box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
 }
@@ -1179,7 +1145,6 @@ nav a:hover::after {
     box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
 }
 
-/* Accordion (Detay Bilgileri) */
 .detail-accordion {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -1226,7 +1191,6 @@ nav a:hover::after {
     color: var(--text-color);
 }
 
-/* İlgili Ürünler Bölümü */
 .related-products-section {
     padding: 60px 0;
     border-top: 1px solid var(--border-color);
@@ -1248,7 +1212,6 @@ nav a:hover::after {
     height: 44px;
 }
 
-/* Bulunamadı Sayfası */
 .not-found-box {
     text-align: center;
     padding: 100px 20px;
@@ -1257,7 +1220,6 @@ nav a:hover::after {
     border: 1px solid var(--border-color);
 }
 
-/* --- 8. İLETİŞİM BÖLÜMÜ (Contact Section) --- */
 .contact-section {
     padding: 90px 0;
     background-color: #fff;
@@ -1366,7 +1328,6 @@ nav a:hover::after {
     border-color: var(--primary-color);
 }
 
-/* --- SABİT WHATSAPP BUTONU (Floating WhatsApp) --- */
 .floating-whatsapp {
     position: fixed;
     bottom: 28px;
@@ -1429,7 +1390,6 @@ nav a:hover::after {
     transform: translateX(0);
 }
 
-/* --- 9. FOOTER (Alt Bilgi) --- */
 footer {
     background-color: #24201E;
     color: #E2DBD5;
@@ -1508,7 +1468,6 @@ footer {
     gap: 15px;
 }
 
-/* --- SİPARİŞ ADIMLARI & SSS --- */
 .order-section {
     padding: 90px 0;
 }
@@ -1603,7 +1562,6 @@ footer {
     padding-bottom: 18px;
 }
 
-/* --- 9. RESPONSIVE (DUYARLI) TASARIM --- */
 @media (max-width: 992px) {
     .hero {
         min-height: 0;
@@ -1815,7 +1773,6 @@ footer {
         padding: 60px 0;
     }
 
-    /* Benzer ürünler: 2 sütunda boşluk kalmasın */
     .related-products-section .product-card:nth-child(3) {
         display: none;
     }
@@ -1858,7 +1815,6 @@ footer {
         display: none;
     }
 }
-/* --- AKLINDAKİ ÇANTAYI ANLAT (#ozel-siparis) --- */
 .custom-order-section [hidden] {
     display: none !important;
 }
