@@ -1,9 +1,3 @@
-/**
- * "Aklındaki Çantayı Anlat" bölümü (#ozel-siparis)
- * Ziyaretçi fotoğraf seçer, renk işaretler, not yazar; WhatsApp mesajı hazırlanır.
- * Fotoğraf hiçbir sunucuya yüklenmez: yalnızca önizleme için tarayıcıda gösterilir.
- * wa.me bağlantısı fotoğraf taşıyamadığı için ziyaretçi fotoğrafı WhatsApp'ta kendisi ekler.
- */
 (function () {
     const section = document.getElementById("ozel-siparis");
     if (!section) return;
@@ -48,7 +42,6 @@
     fileInput.addEventListener("change", () => {
         const file = fileInput.files && fileInput.files[0];
         if (!file) return;
-        // Bazı Android seçicileri türü boş verir: o zaman uzantıya bakılır.
         const isImage = file.type ? file.type.startsWith("image/") : IMAGE_EXT.test(file.name);
         if (!isImage) {
             fileInput.value = "";
@@ -78,8 +71,6 @@
         update();
     });
 
-    // Tarayıcı fotoğrafı gösteremezse (ör. bilgisayarda iPhone'un HEIC dosyası)
-    // kutu boş kalmasın: dosya adı yazılır, fotoğraf yine WhatsApp'ta gönderilebilir.
     preview.addEventListener("error", () => {
         if (!hasPhoto) return;
         preview.hidden = true;

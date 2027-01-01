@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Güvenlik politikası (CSP): yalnızca bu sitenin kendi kodu çalışır; yazı tipleri Google Fonts'tan, sayaç GoatCounter'a gider. Yeni bir dış hizmet eklenirse buraya da eklenmeli. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: https://gkcollection.goatcounter.com; connect-src 'self' https://gkcollection.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <title>GKCollection | Sevgiyle Dokunan El Emeği Tasarımlar</title>
     <meta name="description" content="Sipariş üzerine, tamamen el emeğiyle örülen makrome ve örgü çantalar. Dilediğiniz renkte üretilir, WhatsApp'tan kolayca sipariş verebilirsiniz.">
     <link rel="canonical" href="https://www.bygulcan.com/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#FDFBF7">
-    <!-- Paylaşım önizlemesi (WhatsApp, Instagram, Facebook) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="GKCollection">
     <meta property="og:locale" content="tr_TR">
@@ -19,7 +17,6 @@
     <meta property="og:url" content="https://www.bygulcan.com/">
     <meta property="og:image" content="https://www.bygulcan.com/images/canta-koleksiyon-grup.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- Google için işletme bilgisi -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -34,16 +31,13 @@
         "sameAs": ["https://www.instagram.com/gulcancollection"]
     }
     </script>
-    <!-- Google Fonts: Lora (Başlıklar) ve Nunito (Metinler) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- CSS Dosyamızı Bağlıyoruz -->
-    <link rel="stylesheet" href="style.css?v=3.11">
+    <link rel="stylesheet" href="style.css?v=3.12">
 </head>
 <body>
 
-    <!-- 1. ÜST MENÜ (Header) -->
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo">
@@ -51,7 +45,6 @@
                 <span>El Emeği Butik</span>
             </a>
             
-            <!-- Mobil Menü Butonu -->
             <button class="nav-toggle" aria-label="Menüyü Aç/Kapat">
                 <span></span>
                 <span></span>
@@ -70,7 +63,6 @@
         </div>
     </header>
 
-    <!-- 2. KARŞILAMA ALANI (Hero Section) -->
     <section id="ana-sayfa" class="hero">
         <div class="hero-inner">
             <div class="hero-content">
@@ -88,7 +80,6 @@
         </div>
     </section>
 
-    <!-- 3. KOLEKSİYON ALANI (Kategoriler & Ürünler) -->
     <section id="koleksiyon" class="featured">
         <div class="container">
             <div class="section-header">
@@ -98,7 +89,6 @@
                 <p class="shipping-note">2000 ₺ ve üzeri alışverişlerde kargo bedava</p>
             </div>
 
-            <!-- Kategori Filtre Butonları -->
             <div class="collection-filters">
                 <button type="button" class="filter-btn active" data-category="all">
                     Tüm Ürünler
@@ -114,14 +104,11 @@
                 </button>
             </div>
 
-            <!-- Dinamik Ürün Listesi (JavaScript ile doldurulur) -->
             <div id="product-grid" class="grid-container">
-                <!-- Ürün kartları main.js tarafından buraya yerleştirilir -->
             </div>
         </div>
     </section>
 
-    <!-- 3B. AKLINDAKİ ÇANTAYI ANLAT (Kişiye Özel Sipariş) -->
     <section id="ozel-siparis" class="custom-order-section">
         <div class="container">
             <div class="section-header">
@@ -181,7 +168,6 @@
         </div>
     </section>
 
-    <!-- 4. HİKAYEMİZ ALANI (Story Section) -->
     <section id="hikayemiz" class="story-section">
         <div class="container">
             <div class="story-grid">
@@ -221,7 +207,6 @@
         </div>
     </section>
 
-    <!-- 5. SİPARİŞ ADIMLARI & SSS -->
     <section id="siparis" class="order-section">
         <div class="container">
             <div class="section-header">
@@ -271,7 +256,6 @@
         </div>
     </section>
 
-    <!-- 6. İLETİŞİM & ÖZEL SİPARİŞ BÖLÜMÜ (Contact Section) -->
     <section id="iletisim" class="contact-section">
         <div class="container">
             <div class="section-header">
@@ -281,7 +265,6 @@
             </div>
 
             <div class="contact-cards-grid">
-                <!-- WhatsApp Kartı (Öne Çıkan) -->
                 <div class="contact-card contact-card-featured">
                     <div class="contact-card-icon">💬</div>
                     <h3>WhatsApp İletişim Hattı</h3>
@@ -292,7 +275,6 @@
                     <small>✓ Anında Mesajlaşma & Sipariş Danışmanlığı</small>
                 </div>
 
-                <!-- Instagram Kartı -->
                 <div class="contact-card">
                     <div class="contact-card-icon">📸</div>
                     <h3>Instagram</h3>
@@ -303,7 +285,6 @@
                     <small>✓ DM üzerinden de iletişime geçebilirsiniz</small>
                 </div>
 
-                <!-- E-posta Kartı -->
                 <div class="contact-card">
                     <div class="contact-card-icon">✉️</div>
                     <h3>E-Posta</h3>
@@ -317,7 +298,6 @@
         </div>
     </section>
 
-    <!-- 6. ALT BİLGİ (Footer) -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -367,7 +347,6 @@
         </div>
     </footer>
 
-    <!-- Sabit WhatsApp İletişim Butonu (Floating WhatsApp) -->
     <a href="https://wa.me/905455946410?text=Merhaba%20GKCollection!%20Herhangi%20bir%20soru/istek%20için%20yazıyorum." 
        class="floating-whatsapp" 
        target="_blank" 
@@ -380,9 +359,8 @@
         <span class="floating-whatsapp-tooltip">Soru & Sipariş İçin WhatsApp</span>
     </a>
 
-    <!-- JavaScript Dosyaları -->
-    <script src="products.js?v=3.8"></script>
-    <script src="main.js?v=3.13"></script>
+    <script src="products.js?v=3.9"></script>
+    <script src="main.js?v=3.14"></script>
     <script src="custom-order.js?v=1"></script>
 </body>
 </html>

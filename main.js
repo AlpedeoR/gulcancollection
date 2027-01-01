@@ -1,14 +1,3 @@
-/**
- * GKCollection - Ana JavaScript Dosyası (main.js)
- * 
- * Bu dosya:
- * 1. Koleksiyon altındaki kategorilere göre filtreleme yapar (Tümü, Çantalar, Cüzdanlar, Diğer).
- * 2. Ürün kartına tıklandığında ürünün detay sayfasına (urun-detay.html?id=...) gitmesini sağlar.
- * 3. Ürün detay sayfasında seçilen ürünün bilgilerini, el emeği mesajını ve renk seçeneklerini dinamik gösterir.
- * 4. Mobil menü açılıp kapanmasını yönetir.
- */
-
-// Site Genel İletişim Sabitleri
 const SITE_CONFIG = {
     phoneDisplay: "0545 594 64 10",
     phoneTel: "+905455946410",
@@ -20,42 +9,32 @@ const SITE_CONFIG = {
     // Kargo (₺). Google'a da gider; index.html'deki duyuru ve SSS yanıtıyla aynı olmalı.
     freeShippingFrom: 2000,
     shippingFee: 300,
-    // Ziyaretçi sayacı: goatcounter.com'da ücretsiz hesap açıp kodu buraya yazın (ör. "gkcollection").
-    // Boş kalırsa sayaç yüklenmez. Çerez kullanmaz, çerez uyarısı gerektirmez.
     goatcounterCode: "gkcollection"
 };
 
-// Ziyaretçi sayacı (yalnızca kod girildiyse)
 if (SITE_CONFIG.goatcounterCode) {
     const gc = document.createElement("script");
     gc.async = true;
-    gc.src = "vendor/goatcounter-count.js"; // sitenin kendi kopyası (dış sunucudan kod çalışmaz)
+    gc.src = "vendor/goatcounter-count.js";
     gc.dataset.goatcounter = `https://${SITE_CONFIG.goatcounterCode}.goatcounter.com/count`;
     document.head.appendChild(gc);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Mobil Menü Toggle İşlevi
     setupMobileMenu();
     setupCardClicks();
 
-    // 2. Ana Sayfa Koleksiyon Filtreleme & Ürün Listesi
     const productGrid = document.getElementById("product-grid");
     if (productGrid) {
         initProductListing();
     }
 
-    // 3. Ürün Detay Sayfası Yükleme
     const detailContainer = document.getElementById("product-detail-container");
     if (detailContainer) {
         initProductDetailPage();
     }
 });
 
-/**
- * Ürün kartı ve "kategoriye geç" tıklamaları.
- * HTML içine onclick yazmıyoruz: güvenlik politikası (CSP) satır içi kodu engelliyor.
- */
 function setupCardClicks() {
     document.addEventListener("click", (e) => {
         const switchBtn = e.target.closest("[data-switch-category]");
@@ -70,9 +49,6 @@ function setupCardClicks() {
     });
 }
 
-/**
- * Mobil Menü Aç/Kapa
- */
 function setupMobileMenu() {
     const navToggle = document.querySelector(".nav-toggle");
     const navMenu = document.querySelector("nav ul");
@@ -83,7 +59,6 @@ function setupMobileMenu() {
             navMenu.classList.toggle("open");
         });
 
-        // Menüdeki linklere tıklanınca menüyü kapat
         navMenu.querySelectorAll("a").forEach(link => {
             link.addEventListener("click", () => {
                 navToggle.classList.remove("active");
@@ -93,10 +68,6 @@ function setupMobileMenu() {
     }
 }
 
-/**
- * Ürün İkonu / Çizimi Üreten Yardımcı Fonksiyon
- * (Gerçek fotoğraflar eklenene kadar şık ve zarif bir placeholder sunar)
- */
 function getCategoryIcon(category) {
     if (category === "cantalar") {
         return `
@@ -132,9 +103,6 @@ function getCategoryIcon(category) {
     }
 }
 
-/**
- * ANA SAYFA: Koleksiyon Filtreleme ve Ürün Listesi
- */
 function initProductListing() {
     const productGrid = document.getElementById("product-grid");
     const filterButtons = document.querySelectorAll(".filter-btn");
@@ -144,13 +112,10 @@ function initProductListing() {
         return;
     }
 
-    // İlk açılışta tüm ürünleri listele
     renderProducts("all");
 
-    // Kategori butonlarına tıklama olayları
     filterButtons.forEach(button => {
         button.addEventListener("click", () => {
-            // Aktif buton sınıfını güncelle
             filterButtons.forEach(btn => btn.classList.remove("active"));
             button.classList.add("active");
 
@@ -160,7 +125,6 @@ function initProductListing() {
     });
 
     function renderProducts(category) {
-        // İlgili kategoriye göre ürünleri filtrele
         const filtered = category === "all" 
             ? PRODUCTS_DATA 
             : PRODUCTS_DATA.filter(item => item.category === category);
@@ -170,9 +134,7 @@ function initProductListing() {
             return;
         }
 
-        // Kartları HTML olarak oluştur
         productGrid.innerHTML = filtered.map(product => {
-            // Renk önizleme noktacıkları
             const colorDots = product.colors ? product.colors.slice(0, 4).map(c => 
                 `<span class="color-dot" style="background-color: ${c.code};" title="${c.name}"></span>`
             ).join("") : "";
@@ -181,7 +143,6 @@ function initProductListing() {
                 ? `<span class="color-more">+${product.colors.length - 4}</span>` 
                 : "";
 
-            // Ürün görseli veya zarif SVG yer tutucu
             const visualHtml = product.image 
                 ? `<img src="${product.image}" alt="${product.name}" class="product-thumb-img" loading="lazy" decoding="async">`
                 : `
@@ -223,15 +184,11 @@ function initProductListing() {
     }
 }
 
-/**
- * ÜRÜN DETAY SAYFASI: Seçilen Ürünü Yükleme ve Etkileşimler
- */
 function initProductDetailPage() {
     const detailContainer = document.getElementById("product-detail-container");
     const breadcrumbCategory = document.getElementById("breadcrumb-category");
     const breadcrumbProduct = document.getElementById("breadcrumb-product");
 
-    // URL'den ?id=... parametresini al
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get("id");
 
@@ -240,7 +197,6 @@ function initProductDetailPage() {
         return;
     }
 
-    // Ürünü veritabanında bul
     const product = PRODUCTS_DATA.find(item => item.id === productId);
 
     if (!product) {
@@ -248,11 +204,9 @@ function initProductDetailPage() {
         return;
     }
 
-    // Sayfa Başlığını ve Google/paylaşım bilgilerini güncelle
     document.title = `${product.name} | GKCollection`;
     applyProductSeo(product);
 
-    // Breadcrumb (Sayfa Yolu) Güncelle
     if (breadcrumbCategory) {
         breadcrumbCategory.textContent = product.categoryLabel;
         breadcrumbCategory.href = `index.html#koleksiyon`;
@@ -261,12 +215,10 @@ function initProductDetailPage() {
         breadcrumbProduct.textContent = product.name;
     }
 
-    // Varsayılan seçili renk (ilk renk)
     let selectedColor = product.colors && product.colors.length > 0 ? product.colors[0].name : "Doğal";
     const initialOrderMessage = encodeURIComponent(`Merhaba GKCollection! "${product.name}" ürününüz hakkında bilgi almak ve sipariş vermek istiyorum. Tercih ettiğim renk: ${selectedColor}.`);
     const initialWhatsappOrderUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${initialOrderMessage}`;
 
-    // Renk seçenekleri HTML'i
     const colorsHtml = product.colors && product.colors.length > 0 ? `
         <div class="detail-color-selection">
             <div class="color-selection-header">
@@ -296,7 +248,6 @@ function initProductDetailPage() {
         </div>
     ` : "";
 
-    // Ürün görseli / placeholder
     const visualContent = product.image 
         ? `<img src="${product.image}" alt="${product.name}" class="detail-main-img" id="detail-active-img">`
         : `
@@ -309,7 +260,6 @@ function initProductDetailPage() {
             </div>
         `;
 
-    // Çoklu görsel varsa galeri küçük resimler (thumbnails)
     const galleryThumbsHtml = (product.images && product.images.length > 1) ? `
         <div class="detail-thumbnails-row">
             ${product.images.map((imgUrl, idx) => `
@@ -320,10 +270,8 @@ function initProductDetailPage() {
         </div>
     ` : "";
 
-    // Detay sayfası içeriği
     detailContainer.innerHTML = `
         <div class="product-detail-layout">
-            <!-- Sol Sütun: Görsel ve El Emeği Rozeti -->
             <div class="detail-visual-col">
                 <div class="detail-visual-card">
                     ${product.badge ? `<span class="detail-badge">${product.badge}</span>` : ""}
@@ -356,7 +304,6 @@ function initProductDetailPage() {
                 </div>
             </div>
 
-            <!-- Sağ Sütun: Başlık, Fiyat, El Emeği Notu, Renkler ve Sipariş -->
             <div class="detail-info-col">
                 <span class="detail-category-tag">${product.categoryLabel}</span>
                 <h1 class="detail-title">${product.name}</h1>
@@ -366,7 +313,6 @@ function initProductDetailPage() {
                 </div>
                 <p class="shipping-note">${SITE_CONFIG.freeShippingFrom} ₺ ve üzeri alışverişlerde kargo bedava, altında alıcı ödemeli</p>
 
-                <!-- KULLANICININ ÖZEL İSTEDİĞİ ÖNEMLİ VURGU KUTUSU -->
                 <div class="artisan-guarantee-box">
                     <div class="artisan-icon">✨</div>
                     <div class="artisan-text">
@@ -376,10 +322,8 @@ function initProductDetailPage() {
                     </div>
                 </div>
 
-                <!-- Renk Seçenekleri -->
                 ${colorsHtml}
 
-                <!-- Sipariş ve İletişim Butonları -->
                 <div class="detail-actions">
                     <a id="btn-whatsapp-order" href="${initialWhatsappOrderUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-order">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -397,7 +341,6 @@ function initProductDetailPage() {
                     </a>
                 </div>
 
-                <!-- Detaylı Bilgi Sekmeleri -->
                 <div class="detail-accordion">
                     <div class="accordion-item open">
                         <h3 class="accordion-title">Ürün Açıklaması</h3>
@@ -429,16 +372,11 @@ function initProductDetailPage() {
         </div>
     `;
 
-    // Renk Seçimi Tıklama Olayları ve WhatsApp Link Güncellemesi
     setupColorSelection(product, selectedColor);
 
-    // İlgili Diğer Ürünleri Yükle
     renderRelatedProducts(product);
 }
 
-/**
- * Renk Seçimini ve WhatsApp Sipariş Butonunu Yönetir
- */
 function setupColorSelection(product, initialColor) {
     let currentColor = initialColor;
     const colorTextBadge = document.getElementById("selected-color-text");
@@ -470,7 +408,6 @@ function setupColorSelection(product, initialColor) {
             }
             updateWhatsappLink();
 
-            // Eğer bu renge ait özel bir çanta fotoğrafı tanımlıysa ana görseli otomatik değiştir
             const colorObj = product.colors ? product.colors.find(c => c.name === currentColor) : null;
             if (colorObj && colorObj.image) {
                 const activeImg = document.getElementById("detail-active-img");
@@ -488,7 +425,6 @@ function setupColorSelection(product, initialColor) {
         });
     });
 
-    // Galeri küçük resimlerine (thumbnails) tıklama olayları
     const thumbButtons = document.querySelectorAll(".thumb-item");
     thumbButtons.forEach(thumbBtn => {
         thumbBtn.addEventListener("click", () => {
@@ -503,17 +439,12 @@ function setupColorSelection(product, initialColor) {
     });
 }
 
-/**
- * İlgili / Diğer Ürünleri Listeler
- */
 function renderRelatedProducts(currentProduct) {
     const relatedGrid = document.getElementById("related-products-grid");
     if (!relatedGrid) return;
 
-    // Şu anki ürün hariç, tercihen aynı kategorideki diğer ürünleri seç
     let related = PRODUCTS_DATA.filter(item => item.id !== currentProduct.id && item.category === currentProduct.category);
     
-    // Eğer aynı kategoride yeterli ürün yoksa diğer kategorilerden tamamla
     if (related.length < 3) {
         const others = PRODUCTS_DATA.filter(item => item.id !== currentProduct.id && item.category !== currentProduct.category);
         related = related.concat(others);
@@ -541,10 +472,6 @@ function renderRelatedProducts(currentProduct) {
     `).join("");
 }
 
-
-/**
- * Kategori Değiştirme Yardımcısı
- */
 window.switchToCategory = function(category) {
     const targetBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
     if (targetBtn) {
@@ -552,9 +479,6 @@ window.switchToCategory = function(category) {
     }
 };
 
-/**
- * Üretim Aşamasındaki / Boş Kategoriler İçin "Yakında Beğeninize Sunulacaktır" Kartı
- */
 function renderCategoryComingSoon(category) {
     let icon = "✨";
     let categoryName = "Bu Kategorideki Tasarımlarımız";
@@ -606,11 +530,7 @@ function renderCategoryComingSoon(category) {
     `;
 }
 
-/**
- * Ürün Bulunamadı / Üretim Aşamasında Durumu
- */
 function showProductNotFound(container) {
-    // Boş/eski ürün sayfaları Google'da listelenmesin
     setMeta("name", "robots", "noindex");
     container.innerHTML = `
         <div class="not-found-box">
@@ -629,10 +549,6 @@ function showProductNotFound(container) {
     `;
 }
 
-
-/**
- * Ürün sayfası için açıklama, paylaşım önizlemesi ve Google ürün bilgisi (JSON-LD)
- */
 function setMeta(attr, key, value) {
     let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
     if (!tag) {
@@ -675,7 +591,6 @@ function applyProductSeo(product) {
         category: product.categoryLabel,
         url: pageUrl
     };
-    // "3 - 5 iş günü" gibi metinden hazırlık süresi (gün)
     const handling = String(product.productionTime).match(/(\d+)\s*-\s*(\d+)\s*iş günü/);
     const days = (min, max) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
     if (price) {
@@ -683,7 +598,6 @@ function applyProductSeo(product) {
             "@type": "Offer",
             price: price,
             priceCurrency: "TRY",
-            // Google "MadeToOrder" değerini tanımıyor; ürünler her an sipariş edilebildiği için InStock.
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             url: pageUrl,
@@ -711,7 +625,7 @@ function applyProductSeo(product) {
             deliveryTime: {
                 "@type": "ShippingDeliveryTime",
                 handlingTime: days(Number(handling[1]), Number(handling[2])),
-                transitTime: days(1, 3) // SSS: genellikle 1-3 iş günü
+                transitTime: days(1, 3)
             }
         };
     }
