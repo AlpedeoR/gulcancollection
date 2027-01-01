@@ -369,4 +369,5 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 
 * Search Console, ürün sayfalarındaki stok değerini (`availability: MadeToOrder`) geçersiz saydı; Google bu değeri tanımıyor. `main.js` içinde `InStock` yapıldı: ürünler her an sipariş edilebiliyor, "sipariş üzerine" bilgisi sayfada ve açıklamada duruyor.
 * `review` ve `aggregateRating` uyarıları isteğe bağlı alanlardır. Sitede gerçek müşteri yorumu yayınlanmadan eklenmemeli; uydurma puan Google kurallarına aykırıdır.
-* Önbellek sürümü `main.js?v=3.9`.
+* İade bilgisi (`hasMerchantReturnPolicy`) eklendi: Türkiye için "iade yok". SSS'deki iade yanıtı değişirse `main.js` içindeki bu alan da değişmeli.
+* Önbellek sürümü `main.js?v=3.10`.

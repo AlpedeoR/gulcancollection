@@ -680,6 +680,12 @@ function applyProductSeo(product) {
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             url: pageUrl,
+            // SSS'deki iade yanıtıyla aynı olmalı: sipariş üzerine üretilen üründe iade yok.
+            hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "TR",
+                returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted"
+            },
             seller: { "@type": "Organization", name: "GKCollection" }
         };
     }
