@@ -361,6 +361,7 @@ function initProductDetailPage() {
                     <span class="detail-price">${product.price}</span>
                     <span class="tax-info">Kişiye özel el işçiliği dahil</span>
                 </div>
+                <p class="shipping-note">2000 ₺ ve üzeri alışverişlerde kargo bedava, altında alıcı ödemeli</p>
 
                 <!-- KULLANICININ ÖZEL İSTEDİĞİ ÖNEMLİ VURGU KUTUSU -->
                 <div class="artisan-guarantee-box">
