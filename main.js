@@ -17,6 +17,9 @@ const SITE_CONFIG = {
     instagramUrl: "https://instagram.com/gulcancollection",
     email: "alpkoz24@gmail.com",
     siteUrl: "https://www.bygulcan.com",
+    // Kargo (₺). Google'a da gider; index.html'deki duyuru ve SSS yanıtıyla aynı olmalı.
+    freeShippingFrom: 2000,
+    shippingFee: 300,
     // Ziyaretçi sayacı: goatcounter.com'da ücretsiz hesap açıp kodu buraya yazın (ör. "gkcollection").
     // Boş kalırsa sayaç yüklenmez. Çerez kullanmaz, çerez uyarısı gerektirmez.
     goatcounterCode: "gkcollection"
@@ -361,7 +364,7 @@ function initProductDetailPage() {
                     <span class="detail-price">${product.price}</span>
                     <span class="tax-info">Kişiye özel el işçiliği dahil</span>
                 </div>
-                <p class="shipping-note">2000 ₺ ve üzeri alışverişlerde kargo bedava, altında alıcı ödemeli</p>
+                <p class="shipping-note">${SITE_CONFIG.freeShippingFrom} ₺ ve üzeri alışverişlerde kargo bedava, altında alıcı ödemeli</p>
 
                 <!-- KULLANICININ ÖZEL İSTEDİĞİ ÖNEMLİ VURGU KUTUSU -->
                 <div class="artisan-guarantee-box">
@@ -672,6 +675,9 @@ function applyProductSeo(product) {
         category: product.categoryLabel,
         url: pageUrl
     };
+    // "3 - 5 iş günü" gibi metinden hazırlık süresi (gün)
+    const handling = String(product.productionTime).match(/(\d+)\s*-\s*(\d+)\s*iş günü/);
+    const days = (min, max) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
     if (price) {
         productData.offers = {
             "@type": "Offer",
@@ -688,6 +694,23 @@ function applyProductSeo(product) {
                 returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted"
             },
             seller: { "@type": "Organization", name: "GKCollection" }
+        };
+    }
+
+    if (price && handling) {
+        productData.offers.shippingDetails = {
+            "@type": "OfferShippingDetails",
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "TR" },
+            shippingRate: {
+                "@type": "MonetaryAmount",
+                maxValue: price >= SITE_CONFIG.freeShippingFrom ? 0 : SITE_CONFIG.shippingFee,
+                currency: "TRY"
+            },
+            deliveryTime: {
+                "@type": "ShippingDeliveryTime",
+                handlingTime: days(Number(handling[1]), Number(handling[2])),
+                transitTime: days(1, 3) // SSS: genellikle 1-3 iş günü
+            }
         };
     }
 
