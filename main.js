@@ -676,7 +676,8 @@ function applyProductSeo(product) {
             "@type": "Offer",
             price: price,
             priceCurrency: "TRY",
-            availability: "https://schema.org/MadeToOrder",
+            // Google "MadeToOrder" değerini tanımıyor; ürünler her an sipariş edilebildiği için InStock.
+            availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             url: pageUrl,
             seller: { "@type": "Organization", name: "GKCollection" }

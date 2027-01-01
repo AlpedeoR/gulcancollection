@@ -364,3 +364,9 @@ Fiyat değiştiğinde bu tabloyu da güncelleyin; asıl kaynak her zaman `produc
 
 * Hikayemiz kutusundaki tekrar eden koleksiyon görseli yerine Gülcan'ın portresi kondu: `images/gulcan-atolyede.webp` + `.jpg` (640x800, konum dahil EXIF bilgisi silinmiş). Başlık "Merhaba, ben Gülcan". Stil: `style.css` içinde `.story-img.story-portrait` (4:5 oran, en fazla 460 px yükseklik).
 * İlk yayında önbellek sürümü artırılmadığı için bazı tarayıcılar eski `style.css`'i kullandı ve fotoğraf yatay, yüz kesik göründü. Önbellek sürümü `style.css?v=3.10` yapıldı.
+
+### Google ürün verisi uyarısı (1 Ocak 2027)
+
+* Search Console, ürün sayfalarındaki stok değerini (`availability: MadeToOrder`) geçersiz saydı; Google bu değeri tanımıyor. `main.js` içinde `InStock` yapıldı: ürünler her an sipariş edilebiliyor, "sipariş üzerine" bilgisi sayfada ve açıklamada duruyor.
+* `review` ve `aggregateRating` uyarıları isteğe bağlı alanlardır. Sitede gerçek müşteri yorumu yayınlanmadan eklenmemeli; uydurma puan Google kurallarına aykırıdır.
+* Önbellek sürümü `main.js?v=3.9`.
